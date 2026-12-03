@@ -1,0 +1,2965 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <title>بنك البنود الموضوعية التفاعلي | رياضيات ١١ علمي — إعداد: أ. مصطفى أحمد ديربعلباوي</title>
+  <!-- خط Cairo للاتصال بالإنترنت مع بديل محلي متكامل للعمل بدون إنترنت -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    /* إعادة ضبط شاملة وتنسيق مستقل يعمل بدون إنترنت أو CDNs خارجية على الآيباد وجميع المتصفحات */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --font-main: 'Cairo', -apple-system, BlinkMacSystemFont, 'Geeza Pro', 'Tajawal', 'Segoe UI', Tahoma, Arial, sans-serif;
+      --slate-50: #f8fafc;
+      --slate-100: #f1f5f9;
+      --slate-200: #e2e8f0;
+      --slate-300: #cbd5e1;
+      --slate-400: #94a3b8;
+      --slate-500: #64748b;
+      --slate-600: #475569;
+      --slate-700: #334155;
+      --slate-800: #1e293b;
+      --slate-900: #0f172a;
+      --emerald-50: #ecfdf5;
+      --emerald-100: #d1fae5;
+      --emerald-200: #a7f3d0;
+      --emerald-400: #34d399;
+      --emerald-500: #10b981;
+      --emerald-600: #059669;
+      --emerald-700: #047857;
+      --emerald-800: #065f46;
+      --emerald-900: #064e3b;
+      --teal-700: #0f766e;
+      --rose-50: #fff1f2;
+      --rose-100: #ffe4e6;
+      --rose-300: #fda4af;
+      --rose-400: #fb7185;
+      --rose-500: #f43f5e;
+      --rose-700: #be123c;
+      --rose-800: #9f1239;
+      --rose-900: #881337;
+      --amber-50: #fffbeb;
+      --amber-100: #fef3c7;
+      --amber-200: #fde68a;
+      --amber-700: #b45309;
+      --blue-50: #eff6ff;
+      --blue-200: #bfdbfe;
+      --blue-700: #1d4ed8;
+      --indigo-50: #eef2ff;
+      --indigo-100: #e0e7ff;
+      --indigo-700: #4338ca;
+      --sky-50: #f0f9ff;
+      --sky-100: #e0f2fe;
+      --sky-700: #0369a1;
+    }
+
+    body {
+      font-family: var(--font-main);
+      background-color: var(--slate-50);
+      color: var(--slate-900);
+      line-height: 1.6;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    ::selection {
+      background-color: var(--emerald-100);
+      color: var(--emerald-900);
+    }
+
+    .container {
+      max-width: 1024px;
+      width: 100%;
+      margin: 0 auto;
+      padding-left: 1rem;
+      padding-right: 1rem;
+    }
+
+    /* الترويسة العلوية المثبتة */
+    .sticky-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background-color: rgba(255, 255, 255, 0.96);
+      -webkit-backdrop-filter: blur(8px);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--slate-200);
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+      padding-top: 0.75rem;
+      padding-bottom: 0.75rem;
+    }
+
+    .header-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .brand-icon {
+      width: 2.85rem;
+      height: 2.85rem;
+      border-radius: 1rem;
+      background: linear-gradient(135deg, var(--emerald-600), var(--teal-700));
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 10px rgba(5, 150, 105, 0.25);
+      flex-shrink: 0;
+    }
+
+    .main-title {
+      font-size: 1rem;
+      font-weight: 800;
+      color: var(--slate-800);
+      line-height: 1.3;
+    }
+
+    @media (min-width: 640px) {
+      .main-title {
+        font-size: 1.25rem;
+      }
+    }
+
+    .preparer-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      font-size: 0.8rem;
+      font-weight: 800;
+      color: var(--emerald-800);
+      background-color: var(--emerald-50);
+      border: 1px solid var(--emerald-200);
+      padding: 0.15rem 0.65rem;
+      border-radius: 999px;
+      margin-top: 0.2rem;
+    }
+
+    .sub-author {
+      font-size: 0.72rem;
+      color: var(--slate-500);
+      font-weight: 600;
+      margin-top: 0.15rem;
+    }
+
+    .header-buttons {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .btn-ctrl {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.375rem;
+      padding: 0.5rem 0.75rem;
+      border-radius: 0.75rem;
+      font-family: inherit;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .btn-reset {
+      background-color: var(--amber-50);
+      color: var(--amber-700);
+      border: 1px solid var(--amber-200);
+    }
+    .btn-reset:hover {
+      background-color: var(--amber-100);
+    }
+
+    .btn-print {
+      background-color: var(--slate-100);
+      color: var(--slate-700);
+      border: 1px solid var(--slate-200);
+    }
+    .btn-print:hover {
+      background-color: var(--slate-200);
+    }
+
+    /* لوحة الإحصائيات المباشرة */
+    .stats-wrapper {
+      margin-top: 0.75rem;
+      padding-top: 0.75rem;
+      border-top: 1px solid var(--slate-100);
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0.5rem;
+      margin-bottom: 0.6rem;
+    }
+
+    .stat-card {
+      border-radius: 0.75rem;
+      padding: 0.45rem 0.65rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    @media (min-width: 640px) {
+      .stat-card {
+        flex-direction: row;
+        align-items: center;
+        padding: 0.5rem 0.85rem;
+      }
+    }
+
+    .stat-card.neutral { background-color: var(--slate-50); border: 1px solid var(--slate-200); }
+    .stat-card.good { background-color: var(--emerald-50); border: 1px solid var(--emerald-200); }
+    .stat-card.bad { background-color: var(--rose-50); border: 1px solid var(--rose-100); }
+    .stat-card.rate { background-color: var(--blue-50); border: 1px solid var(--blue-200); }
+
+    .stat-label { font-size: 0.72rem; font-weight: 700; }
+    .stat-card.neutral .stat-label { color: var(--slate-500); }
+    .stat-card.good .stat-label { color: var(--emerald-700); }
+    .stat-card.bad .stat-label { color: var(--rose-700); }
+    .stat-card.rate .stat-label { color: var(--blue-700); }
+
+    .stat-value { font-size: 0.85rem; font-weight: 800; }
+    @media (min-width: 640px) { .stat-value { font-size: 1rem; } }
+    .stat-card.neutral .stat-value { color: var(--slate-800); }
+    .stat-card.good .stat-value { color: var(--emerald-700); }
+    .stat-card.bad .stat-value { color: var(--rose-700); }
+    .stat-card.rate .stat-value { color: var(--blue-700); }
+
+    .progress-bar-bg {
+      width: 100%;
+      height: 0.6rem;
+      background-color: var(--slate-100);
+      border-radius: 999px;
+      overflow: hidden;
+      padding: 2px;
+      border: 1px solid var(--slate-200);
+    }
+
+    .progress-bar-fill {
+      height: 100%;
+      background: linear-gradient(to left, var(--emerald-500), var(--teal-700));
+      border-radius: 999px;
+      transition: width 0.4s ease;
+    }
+
+    /* شريط التنقل بين الامتحانات */
+    .exam-nav {
+      background-color: #ffffff;
+      border-bottom: 1px solid var(--slate-200);
+      padding-top: 0.75rem;
+      padding-bottom: 0.75rem;
+    }
+
+    .nav-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 0.5rem;
+    }
+
+    .nav-hint {
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--slate-500);
+      display: flex;
+      align-items: center;
+      gap: 0.375rem;
+    }
+
+    .exam-count-badge {
+      font-size: 0.75rem;
+      font-weight: 800;
+      padding: 0.15rem 0.65rem;
+      border-radius: 999px;
+      background-color: var(--emerald-100);
+      color: var(--emerald-800);
+    }
+
+    .tabs-scroll {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      overflow-x: auto;
+      padding-bottom: 0.25rem;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+    }
+    .tabs-scroll::-webkit-scrollbar {
+      display: none;
+    }
+
+    .tab-btn {
+      flex-shrink: 0;
+      padding: 0.5rem 0.85rem;
+      border-radius: 0.75rem;
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 700;
+      border: 1px solid var(--slate-200);
+      background-color: var(--slate-50);
+      color: var(--slate-700);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      transition: all 0.2s;
+    }
+    .tab-btn:hover {
+      background-color: var(--slate-100);
+    }
+    .tab-btn.active {
+      background-color: var(--emerald-600);
+      color: #ffffff;
+      border-color: var(--emerald-600);
+      box-shadow: 0 2px 6px rgba(5, 150, 105, 0.25);
+    }
+    .tab-btn.completed {
+      background-color: var(--emerald-50);
+      color: var(--emerald-800);
+      border-color: var(--emerald-200);
+    }
+    .tab-check {
+      width: 1rem;
+      height: 1rem;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.65rem;
+      background-color: var(--emerald-600);
+      color: #ffffff;
+    }
+    .tab-btn.active .tab-check {
+      background-color: #ffffff;
+      color: var(--emerald-700);
+    }
+
+    /* المحتوى الرئيسي */
+    .main-area {
+      flex: 1;
+      padding-top: 1.5rem;
+      padding-bottom: 1.5rem;
+    }
+
+    .guide-banner {
+      margin-bottom: 1.25rem;
+      background-color: var(--emerald-50);
+      border: 1px solid var(--emerald-200);
+      border-radius: 1rem;
+      padding: 0.85rem 1rem;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      color: var(--emerald-900);
+      font-size: 0.84rem;
+      font-weight: 600;
+    }
+
+    .guide-icon {
+      width: 2rem;
+      height: 2rem;
+      border-radius: 0.65rem;
+      background-color: var(--emerald-600);
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .exam-header-card {
+      margin-bottom: 1.25rem;
+      background-color: #ffffff;
+      border-radius: 1rem;
+      padding: 1.1rem 1.25rem;
+      border: 1px solid var(--slate-200);
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    .exam-title-text {
+      font-size: 1.1rem;
+      font-weight: 800;
+      color: var(--slate-800);
+    }
+
+    .exam-subtitle-text {
+      font-size: 0.82rem;
+      color: var(--slate-500);
+      margin-top: 0.15rem;
+    }
+
+    .exam-tags {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.75rem;
+      font-weight: 700;
+    }
+
+    .exam-tag {
+      padding: 0.35rem 0.75rem;
+      border-radius: 0.65rem;
+      background-color: var(--slate-100);
+      color: var(--slate-700);
+    }
+
+    /* بطاقات الأسئلة */
+    .questions-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+    }
+
+    .question-card {
+      background-color: #ffffff;
+      border-radius: 1rem;
+      padding: 1.25rem;
+      border: 1.5px solid var(--slate-200);
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+      transition: all 0.25s ease;
+    }
+
+    @media (min-width: 640px) {
+      .question-card {
+        padding: 1.5rem;
+      }
+    }
+
+    .question-card.card-correct {
+      border-color: var(--emerald-400);
+      box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.14);
+    }
+
+    .question-card.card-wrong {
+      border-color: var(--rose-300);
+      box-shadow: 0 0 0 3px rgba(244, 63, 94, 0.1);
+    }
+
+    .q-top-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      margin-bottom: 0.85rem;
+    }
+
+    .q-badges {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .q-number {
+      width: 2rem;
+      height: 2rem;
+      border-radius: 0.65rem;
+      background-color: var(--slate-800);
+      color: #ffffff;
+      font-weight: 800;
+      font-size: 0.88rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .badge-tf {
+      padding: 0.25rem 0.65rem;
+      border-radius: 0.5rem;
+      font-size: 0.75rem;
+      font-weight: 700;
+      background-color: var(--indigo-50);
+      color: var(--indigo-700);
+      border: 1px solid var(--indigo-100);
+    }
+
+    .badge-mcq {
+      padding: 0.25rem 0.65rem;
+      border-radius: 0.5rem;
+      font-size: 0.75rem;
+      font-weight: 700;
+      background-color: var(--sky-50);
+      color: var(--sky-700);
+      border: 1px solid var(--sky-100);
+    }
+
+    .badge-year {
+      padding: 0.25rem 0.65rem;
+      border-radius: 0.5rem;
+      font-size: 0.75rem;
+      font-weight: 700;
+      background-color: var(--slate-100);
+      color: var(--slate-600);
+    }
+
+    .status-correct {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      padding: 0.25rem 0.65rem;
+      border-radius: 0.5rem;
+      font-size: 0.75rem;
+      font-weight: 800;
+      background-color: var(--emerald-100);
+      color: var(--emerald-800);
+    }
+
+    .status-wrong {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      padding: 0.25rem 0.65rem;
+      border-radius: 0.5rem;
+      font-size: 0.75rem;
+      font-weight: 800;
+      background-color: var(--rose-100);
+      color: var(--rose-800);
+    }
+
+    .q-body-text {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--slate-800);
+      line-height: 1.75;
+      margin-bottom: 1rem;
+    }
+
+    /* شبكة الخيارات */
+    .options-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0.65rem;
+    }
+
+    @media (min-width: 640px) {
+      .options-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 0.75rem;
+      }
+    }
+
+    .option-btn {
+      width: 100%;
+      text-align: right;
+      padding: 0.85rem 1rem;
+      border-radius: 0.85rem;
+      border: 2px solid var(--slate-200);
+      background-color: var(--slate-50);
+      color: var(--slate-800);
+      font-family: inherit;
+      font-size: 0.95rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      cursor: pointer;
+      transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .option-btn:not(:disabled):hover {
+      background-color: var(--emerald-50);
+      border-color: var(--emerald-400);
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.06);
+    }
+
+    .option-btn:disabled {
+      cursor: default;
+    }
+
+    /* حالة الإجابة الصحيحة (تظهر باللون الأخضر دائماً) */
+    .option-btn.opt-correct {
+      background-color: var(--emerald-500) !important;
+      border-color: var(--emerald-600) !important;
+      color: #ffffff !important;
+      box-shadow: 0 4px 14px rgba(16, 185, 129, 0.28);
+    }
+
+    /* حالة الإجابة الخاطئة المختارة */
+    .option-btn.opt-wrong {
+      background-color: var(--rose-50) !important;
+      border-color: var(--rose-400) !important;
+      color: var(--rose-900) !important;
+    }
+
+    /* بقية الخيارات غير المختارة */
+    .option-btn.opt-dimmed {
+      background-color: var(--slate-50);
+      border-color: var(--slate-200);
+      color: var(--slate-400);
+      opacity: 0.6;
+    }
+
+    .opt-content {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+
+    .opt-letter {
+      width: 1.75rem;
+      height: 1.75rem;
+      border-radius: 0.5rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.78rem;
+      font-weight: 800;
+      flex-shrink: 0;
+      background-color: #ffffff;
+      color: var(--slate-700);
+      border: 1px solid var(--slate-200);
+    }
+
+    .opt-correct .opt-letter {
+      background-color: #ffffff;
+      color: var(--emerald-700);
+      border-color: #ffffff;
+    }
+
+    .opt-wrong .opt-letter {
+      background-color: var(--rose-500);
+      color: #ffffff;
+      border-color: var(--rose-500);
+    }
+
+    .opt-dimmed .opt-letter {
+      background-color: var(--slate-100);
+      color: var(--slate-400);
+    }
+
+    .opt-tag-correct {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.25rem;
+      font-size: 0.75rem;
+      font-weight: 800;
+      background-color: rgba(6, 78, 59, 0.35);
+      color: #ffffff;
+      padding: 0.25rem 0.6rem;
+      border-radius: 0.5rem;
+      flex-shrink: 0;
+    }
+
+    .opt-tag-wrong {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.25rem;
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--rose-700);
+      background-color: var(--rose-100);
+      padding: 0.25rem 0.6rem;
+      border-radius: 0.5rem;
+      flex-shrink: 0;
+    }
+
+    /* صندوق التوضيح والشرح */
+    .explanation-wrap {
+      margin-top: 1rem;
+      padding-top: 0.85rem;
+      border-top: 1px solid var(--slate-100);
+    }
+
+    .explanation-box {
+      border-radius: 0.85rem;
+      padding: 0.85rem 1rem;
+      background-color: var(--emerald-50);
+      border: 1px solid var(--emerald-200);
+      color: var(--slate-800);
+      font-size: 0.88rem;
+      line-height: 1.7;
+      display: flex;
+      align-items: flex-start;
+      gap: 0.65rem;
+    }
+
+    .explanation-qmark {
+      width: 1.5rem;
+      height: 1.5rem;
+      border-radius: 0.5rem;
+      background-color: var(--emerald-600);
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 0.15rem;
+      font-weight: 800;
+      font-size: 0.75rem;
+    }
+
+    .explanation-title {
+      font-weight: 800;
+      color: var(--emerald-800);
+      display: block;
+      margin-bottom: 0.15rem;
+    }
+
+    /* تنسيق المعادلات والرموز الرياضية الإنجليزية داخل السياق العربي */
+    .math-ltr {
+      direction: ltr;
+      unicode-bidi: isolate;
+      display: inline-flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 2px;
+      font-family: 'Times New Roman', Georgia, Cambria, serif;
+      font-weight: 700;
+      font-size: 1.08em;
+      padding: 1px 6px;
+      background-color: rgba(241, 245, 249, 0.85);
+      border-radius: 6px;
+      color: var(--slate-900);
+      vertical-align: middle;
+    }
+
+    .opt-correct .math-ltr {
+      background-color: rgba(255, 255, 255, 0.22);
+      color: #ffffff;
+    }
+
+    .opt-wrong .math-ltr {
+      background-color: rgba(225, 29, 72, 0.08);
+      color: var(--rose-900);
+    }
+
+    /* الكسور الرياضية */
+    .frac {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      vertical-align: middle;
+      margin: 0 3px;
+      font-size: 0.88em;
+      line-height: 1.05;
+    }
+    .frac > span:first-child {
+      border-bottom: 1.5px solid currentColor;
+      padding: 0 3px 1px;
+    }
+    .frac > span:last-child {
+      padding: 1px 3px 0;
+    }
+
+    /* الجذور الرياضية */
+    .rad {
+      display: inline-flex;
+      align-items: baseline;
+      margin: 0 2px;
+    }
+    .rad-idx {
+      font-size: 0.7em;
+      margin-right: -3px;
+      transform: translateY(-0.55em);
+      font-weight: 800;
+    }
+    .rad-sym {
+      font-size: 1.15em;
+      line-height: 1;
+    }
+    .rad-body {
+      border-top: 1.5px solid currentColor;
+      padding: 0 3px;
+      display: inline-flex;
+      align-items: center;
+    }
+
+    /* المتجهات */
+    .vec {
+      position: relative;
+      display: inline-block;
+      padding-top: 3px;
+      margin: 0 2px;
+    }
+    .vec::before {
+      content: "→";
+      position: absolute;
+      top: -8px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 0.75em;
+      line-height: 1;
+    }
+
+    /* الرسوم البيانية SVG */
+    .svg-card {
+      margin: 1rem auto;
+      padding: 0.85rem;
+      background-color: var(--slate-50);
+      border: 1px solid var(--slate-200);
+      border-radius: 1rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      max-width: 280px;
+    }
+
+    .svg-caption {
+      font-size: 0.72rem;
+      color: var(--slate-500);
+      font-weight: 700;
+      margin-top: 0.35rem;
+    }
+
+    /* بطاقة إتمام القسم */
+    .completion-card {
+      margin-top: 2rem;
+      background: linear-gradient(135deg, var(--emerald-600), var(--teal-700));
+      border-radius: 1.5rem;
+      padding: 1.75rem;
+      color: #ffffff;
+      box-shadow: 0 12px 28px rgba(5, 150, 105, 0.25);
+      text-align: center;
+    }
+    .completion-card.hidden {
+      display: none;
+    }
+    .completion-icon {
+      width: 3.75rem;
+      height: 3.75rem;
+      margin: 0 auto 1rem;
+      background-color: rgba(255, 255, 255, 0.2);
+      border-radius: 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .completion-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 0.75rem;
+      margin-top: 1.25rem;
+    }
+    .btn-comp-white {
+      padding: 0.65rem 1.25rem;
+      border-radius: 0.75rem;
+      background-color: #ffffff;
+      color: var(--emerald-800);
+      font-family: inherit;
+      font-weight: 800;
+      font-size: 0.88rem;
+      border: none;
+      cursor: pointer;
+    }
+    .btn-comp-outline {
+      padding: 0.65rem 1.25rem;
+      border-radius: 0.75rem;
+      background-color: rgba(6, 78, 59, 0.45);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      font-family: inherit;
+      font-weight: 800;
+      font-size: 0.88rem;
+      cursor: pointer;
+    }
+
+    /* تذييل الصفحة */
+    .site-footer {
+      background-color: #ffffff;
+      border-top: 1px solid var(--slate-200);
+      margin-top: 3rem;
+      padding: 1.25rem 1rem;
+      text-align: center;
+      font-size: 0.82rem;
+      color: var(--slate-500);
+    }
+
+    @keyframes fadeInSlide {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-reveal {
+      animation: fadeInSlide 0.28s ease-out forwards;
+    }
+
+    @media print {
+      .no-print { display: none !important; }
+      body { background-color: #ffffff; }
+      .sticky-header { position: static; box-shadow: none; }
+      .question-card { break-inside: avoid; border: 1px solid #cbd5e1 !important; box-shadow: none !important; }
+    }
+  </style>
+
+  <script>
+    // Route the existing print/PDF control to Android's native print service.
+    window.addEventListener('DOMContentLoaded', function () {
+      if (window.AndroidApp && typeof window.AndroidApp.printPage === 'function') {
+        window.print = function () { window.AndroidApp.printPage(); };
+      }
+    });
+  </script>
+</head>
+<body>
+
+  <!-- الرأس العلوي ولوحة الإحصائيات المباشرة -->
+  <header class="sticky-header">
+    <div class="container">
+      <div class="header-top">
+        <div class="brand-group">
+          <div class="brand-icon" aria-hidden="true">
+            <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z"></path>
+            </svg>
+          </div>
+          <div>
+            <h1 class="main-title">
+              البنود الموضوعية التفاعلية | رياضيات ١١ علمي
+            </h1>
+            <div class="preparer-badge">
+              <span>إعداد: أ. مصطفى أحمد ديربعلباوي</span>
+            </div>
+            <p class="sub-author">
+              الفصل الدراسي الأول • تجميع وحلول: أ. محمد نوري الفلاح
+            </p>
+          </div>
+        </div>
+
+        <div class="header-buttons no-print">
+          <button type="button" onclick="resetCurrentExam()" title="إعادة محاولة القسم الحالي" class="btn-ctrl btn-reset">
+            <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path>
+            </svg>
+            <span>إعادة الاختبار</span>
+          </button>
+
+          <button type="button" onclick="window.print()" title="طباعة أو حفظ كملف PDF" class="btn-ctrl btn-print">
+            <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"></path>
+            </svg>
+            <span>طباعة / PDF</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- لوحة الإحصائيات وشريط التقدم -->
+      <div class="stats-wrapper">
+        <div class="stats-grid">
+          <div class="stat-card neutral">
+            <span class="stat-label">المجابة</span>
+            <span id="stat-answered" class="stat-value">0 / 10</span>
+          </div>
+          <div class="stat-card good">
+            <span class="stat-label">الصحيحة</span>
+            <span id="stat-correct" class="stat-value">0</span>
+          </div>
+          <div class="stat-card bad">
+            <span class="stat-label">الخاطئة</span>
+            <span id="stat-wrong" class="stat-value">0</span>
+          </div>
+          <div class="stat-card rate">
+            <span class="stat-label">النسبة</span>
+            <span id="stat-percent" class="stat-value">0%</span>
+          </div>
+        </div>
+        <div class="progress-bar-bg">
+          <div id="progress-bar" class="progress-bar-fill" style="width: 0%"></div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- شريط اختيار الامتحانات / السنوات الدراسية -->
+  <nav class="exam-nav no-print">
+    <div class="container">
+      <div class="nav-header">
+        <span class="nav-hint">
+          <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" style="color: var(--emerald-600);">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
+          </svg>
+          اختر الامتحان أو استعرض جميع الأسئلة (اسحب يميناً أو يساراً):
+        </span>
+        <span id="exam-badge" class="exam-count-badge">١٠ بنود</span>
+      </div>
+      <div id="exam-tabs" class="tabs-scroll">
+        <!-- يتم توليد الأزرار عبر JavaScript -->
+      </div>
+    </div>
+  </nav>
+
+  <!-- المحتوى الرئيسي للأسئلة -->
+  <main class="main-area">
+    <div class="container">
+      <!-- تنبيه تعليمي سريع -->
+      <div class="guide-banner no-print">
+        <div class="guide-icon" aria-hidden="true">
+          <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+          </svg>
+        </div>
+        <p>
+          اختر الإجابة التي تراها صحيحة: ستتلون الإجابة الصحيحة فوراً باللون <strong style="color: var(--emerald-700); text-decoration: underline;">الأخضر</strong>، وإذا كانت إجابتك خاطئة ستظهر باللون الأحمر مع تلوين الإجابة الصحيحة بالأخضر تلقائياً وشرح طريقة الحل.
+        </p>
+      </div>
+
+      <!-- عنوان الامتحان المختار -->
+      <div id="exam-header-card" class="exam-header-card">
+        <div>
+          <h2 id="current-exam-title" class="exam-title-text"></h2>
+          <p id="current-exam-subtitle" class="exam-subtitle-text"></p>
+        </div>
+        <div class="exam-tags">
+          <span class="exam-tag">أولاً: صح / خطأ</span>
+          <span class="exam-tag">ثانياً: اختيار من متعدد</span>
+        </div>
+      </div>
+
+      <!-- حاوية الأسئلة -->
+      <div id="questions-container" class="questions-stack">
+        <!-- يتم حقن بطاقات الأسئلة هنا -->
+      </div>
+
+      <!-- بطاقة ملخص النتيجة النهائية (تظهر عند إكمال جميع أسئلة القسم) -->
+      <div id="completion-banner" class="completion-card hidden animate-reveal">
+        <div class="completion-icon" aria-hidden="true">
+          <svg width="34" height="34" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+          </svg>
+        </div>
+        <h3 style="font-size: 1.35rem; font-weight: 800; margin-bottom: 0.4rem;">أحسنت! لقد أتممت جميع بنود هذا القسم</h3>
+        <p id="completion-summary" style="font-size: 0.95rem; opacity: 0.95; font-weight: 600;"></p>
+        <div class="completion-actions">
+          <button type="button" onclick="resetCurrentExam()" class="btn-comp-white">
+            إعادة حل هذا الامتحان
+          </button>
+          <button type="button" id="next-exam-btn" onclick="goToNextExam()" class="btn-comp-outline">
+            الانتقال للامتحان التالي ←
+          </button>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- تذييل الصفحة -->
+  <footer class="site-footer">
+    <div class="container">
+      <p style="font-weight: 700; color: var(--slate-700);">بنك البنود الموضوعية في الرياضيات للصف الحادي عشر العلمي — الفصل الدراسي الأول</p>
+      <p style="margin-top: 0.25rem; font-weight: 700; color: var(--emerald-800);">إعداد: أ. مصطفى أحمد ديربعلباوي • تجميع وحلول: أ. محمد نوري الفلاح</p>
+    </div>
+  </footer>
+
+  <script>
+    // دوال مساعدة لبناء الصيغ الرياضية بدقة ووضوح (LTR داخل سياق RTL)
+    const m = (html) => `<span class="math-ltr" dir="ltr">${html}</span>`;
+    const frac = (n, d) => `<span class="frac"><span>${n}</span><span>${d}</span></span>`;
+    const sqrt = (body, idx = "") =>
+      `<span class="rad">${idx ? `<span class="rad-idx">${idx}</span>` : ""}<span class="rad-sym">√</span><span class="rad-body">${body}</span></span>`;
+    const vec = (v) => `<span class="vec">${v}</span>`;
+
+    // الرسوم البيانية التوضيحية (SVG) للأسئلة الأربعة التي تتضمن رسوماً بيانية
+    const svgExpDecay2023 = `
+      <div class="svg-card">
+        <svg viewBox="0 0 240 180" width="230" height="172" aria-label="بيان دالة أسية متناقصة يقطع محور y عند (0,2)">
+          <line x1="25" y1="130" x2="220" y2="130" stroke="#334155" stroke-width="2" />
+          <polygon points="220,130 212,126 212,134" fill="#334155" />
+          <line x1="115" y1="168" x2="115" y2="15" stroke="#334155" stroke-width="2" />
+          <polygon points="115,15 111,23 119,23" fill="#334155" />
+          <line x1="40" y1="126" x2="40" y2="134" stroke="#64748b" stroke-width="1.5"/>
+          <line x1="65" y1="126" x2="65" y2="134" stroke="#64748b" stroke-width="1.5"/>
+          <line x1="90" y1="126" x2="90" y2="134" stroke="#64748b" stroke-width="1.5"/>
+          <line x1="140" y1="126" x2="140" y2="134" stroke="#64748b" stroke-width="1.5"/>
+          <line x1="165" y1="126" x2="165" y2="134" stroke="#64748b" stroke-width="1.5"/>
+          <line x1="190" y1="126" x2="190" y2="134" stroke="#64748b" stroke-width="1.5"/>
+          <line x1="111" y1="105" x2="119" y2="105" stroke="#64748b" stroke-width="1.5"/>
+          <line x1="111" y1="80" x2="119" y2="80" stroke="#64748b" stroke-width="1.5"/>
+          <line x1="111" y1="55" x2="119" y2="55" stroke="#64748b" stroke-width="1.5"/>
+          <line x1="111" y1="35" x2="119" y2="35" stroke="#64748b" stroke-width="1.5"/>
+          <text x="212" y="147" font-size="13" font-style="italic" font-weight="bold" fill="#0f172a">x</text>
+          <text x="98" y="24" font-size="13" font-style="italic" font-weight="bold" fill="#0f172a">y</text>
+          <text x="122" y="78" font-size="11" font-weight="bold" fill="#0f766e">2</text>
+          <path d="M 42 22 Q 75 62, 115 80 T 208 124" fill="none" stroke="#0d9488" stroke-width="2.8" stroke-linecap="round"/>
+          <circle cx="115" cy="80" r="3.5" fill="#0f766e"/>
+        </svg>
+        <span class="svg-caption" dir="ltr">y = 2bˣ</span>
+      </div>
+    `;
+
+    const svgQuarticEnd2018 = `
+      <div class="svg-card">
+        <svg viewBox="0 0 240 190" width="230" height="182" aria-label="منحنى دالة حدودية يتجه للأعلى في كلا الطرفين">
+          <g stroke="#cbd5e1" stroke-width="1" stroke-dasharray="3,3">
+            <line x1="25" y1="30" x2="215" y2="30"/>
+            <line x1="25" y1="65" x2="215" y2="65"/>
+            <line x1="25" y1="100" x2="215" y2="100"/>
+            <line x1="25" y1="170" x2="215" y2="170"/>
+            <line x1="45" y1="15" x2="45" y2="175"/>
+            <line x1="82" y1="15" x2="82" y2="175"/>
+            <line x1="158" y1="15" x2="158" y2="175"/>
+            <line x1="195" y1="15" x2="195" y2="175"/>
+          </g>
+          <line x1="25" y1="135" x2="218" y2="135" stroke="#334155" stroke-width="2" />
+          <polygon points="218,135 210,131 210,139" fill="#334155" />
+          <line x1="120" y1="175" x2="120" y2="14" stroke="#334155" stroke-width="2" />
+          <polygon points="120,14 116,22 124,22" fill="#334155" />
+          <text x="95" y="34" font-size="11" font-weight="bold" fill="#334155">30</text>
+          <text x="95" y="69" font-size="11" font-weight="bold" fill="#334155">20</text>
+          <text x="35" y="150" font-size="11" font-weight="bold" fill="#334155">-6</text>
+          <text x="192" y="150" font-size="11" font-weight="bold" fill="#334155">6</text>
+          <text x="208" y="150" font-size="13" font-style="italic" font-weight="bold" fill="#0f172a">x</text>
+          <text x="106" y="22" font-size="13" font-style="italic" font-weight="bold" fill="#0f172a">y</text>
+          <path d="M 80 18 C 86 115, 92 158, 102 158 C 110 158, 125 112, 134 112 C 141 112, 145 126, 150 126 C 156 126, 160 80, 164 18"
+                fill="none" stroke="#0d9488" stroke-width="2.8" stroke-linecap="round"/>
+        </svg>
+        <span class="svg-caption">طرفا البيان يتجهان إلى +∞</span>
+      </div>
+    `;
+
+    const svgCubicRoots2016 = `
+      <div class="svg-card">
+        <svg viewBox="0 0 250 185" width="240" height="178" aria-label="منحنى يقطع محور x عند -1 و 2 و 3">
+          <g stroke="#cbd5e1" stroke-width="1" stroke-dasharray="3,3">
+            <line x1="25" y1="30" x2="225" y2="30"/>
+            <line x1="25" y1="60" x2="225" y2="60"/>
+            <line x1="25" y1="90" x2="225" y2="90"/>
+            <line x1="25" y1="150" x2="225" y2="150"/>
+            <line x1="40" y1="15" x2="40" y2="170"/>
+            <line x1="70" y1="15" x2="70" y2="170"/>
+            <line x1="130" y1="15" x2="130" y2="170"/>
+            <line x1="160" y1="15" x2="160" y2="170"/>
+            <line x1="190" y1="15" x2="190" y2="170"/>
+          </g>
+          <line x1="20" y1="120" x2="230" y2="120" stroke="#334155" stroke-width="2" />
+          <polygon points="230,120 222,116 222,124" fill="#334155" />
+          <line x1="100" y1="172" x2="100" y2="14" stroke="#334155" stroke-width="2" />
+          <polygon points="100,14 96,22 104,22" fill="#334155" />
+          <text x="33" y="135" font-size="11" font-weight="bold" fill="#334155">-2</text>
+          <text x="61" y="135" font-size="11" font-weight="bold" fill="#0f766e">-1</text>
+          <text x="127" y="135" font-size="11" font-weight="bold" fill="#334155">1</text>
+          <text x="157" y="135" font-size="11" font-weight="bold" fill="#0f766e">2</text>
+          <text x="187" y="135" font-size="11" font-weight="bold" fill="#0f766e">3</text>
+          <text x="88" y="94" font-size="11" font-weight="bold" fill="#334155">1</text>
+          <text x="88" y="64" font-size="11" font-weight="bold" fill="#334155">2</text>
+          <text x="88" y="34" font-size="11" font-weight="bold" fill="#334155">3</text>
+          <text x="220" y="135" font-size="13" font-style="italic" font-weight="bold" fill="#0f172a">x</text>
+          <text x="108" y="22" font-size="13" font-style="italic" font-weight="bold" fill="#0f172a">y</text>
+          <path d="M 70 120 C 74 60, 96 42, 112 45 C 132 50, 146 95, 160 120 C 170 136, 180 136, 190 120 C 198 106, 204 88, 208 68"
+                fill="none" stroke="#0d9488" stroke-width="2.8" stroke-linecap="round"/>
+          <circle cx="70" cy="120" r="3.5" fill="#e11d48"/>
+          <circle cx="160" cy="120" r="3.5" fill="#e11d48"/>
+          <circle cx="190" cy="120" r="3.5" fill="#e11d48"/>
+        </svg>
+        <span class="svg-caption" dir="ltr">x ∈ {-1, 2, 3}</span>
+      </div>
+    `;
+
+    const svgParabola2013 = `
+      <div class="svg-card">
+        <svg viewBox="0 0 250 185" width="240" height="178" aria-label="قطع مكافئ رأسه (2,2) ومفتوح لأسفل">
+          <g stroke="#cbd5e1" stroke-width="1" stroke-dasharray="3,3">
+            <line x1="25" y1="45" x2="225" y2="45"/>
+            <line x1="25" y1="80" x2="225" y2="80"/>
+            <line x1="25" y1="150" x2="225" y2="150"/>
+            <line x1="35" y1="15" x2="35" y2="170"/>
+            <line x1="65" y1="15" x2="65" y2="170"/>
+            <line x1="125" y1="15" x2="125" y2="170"/>
+            <line x1="155" y1="15" x2="155" y2="170"/>
+            <line x1="185" y1="15" x2="185" y2="170"/>
+            <line x1="215" y1="15" x2="215" y2="170"/>
+          </g>
+          <line x1="20" y1="115" x2="232" y2="115" stroke="#334155" stroke-width="2" />
+          <polygon points="232,115 224,111 224,119" fill="#334155" />
+          <line x1="95" y1="172" x2="95" y2="14" stroke="#334155" stroke-width="2" />
+          <polygon points="95,14 91,22 99,22" fill="#334155" />
+          <text x="28" y="130" font-size="11" font-weight="bold" fill="#334155">-2</text>
+          <text x="58" y="130" font-size="11" font-weight="bold" fill="#334155">-1</text>
+          <text x="122" y="130" font-size="11" font-weight="bold" fill="#334155">1</text>
+          <text x="152" y="130" font-size="11" font-weight="bold" fill="#0f766e">2</text>
+          <text x="182" y="130" font-size="11" font-weight="bold" fill="#334155">3</text>
+          <text x="212" y="130" font-size="11" font-weight="bold" fill="#334155">4</text>
+          <text x="83" y="84" font-size="11" font-weight="bold" fill="#334155">1</text>
+          <text x="83" y="49" font-size="11" font-weight="bold" fill="#0f766e">2</text>
+          <text x="222" y="130" font-size="13" font-style="italic" font-weight="bold" fill="#0f172a">x</text>
+          <text x="103" y="22" font-size="13" font-style="italic" font-weight="bold" fill="#0f172a">y</text>
+          <path d="M 86 165 Q 155 -25, 224 165" fill="none" stroke="#0d9488" stroke-width="2.8" stroke-linecap="round"/>
+          <circle cx="155" cy="45" r="3.8" fill="#e11d48"/>
+        </svg>
+        <span class="svg-caption" dir="ltr">الرأس (2, 2)</span>
+      </div>
+    `;
+
+    // قاعدة بيانات جميع الامتحانات والأسئلة (12 امتحان = 128 بنداً موضوعياً)
+    const examsData = [
+      {
+        id: "2025-2026",
+        shortTitle: "٢٠٢٥ / ٢٠٢٦ م",
+        title: "امتحان الفترة الدراسية الأولى — العام الدراسي ٢٠٢٥ / ٢٠٢٦ م",
+        subtitle: "البنود الموضوعية (١ إلى ٣ صح/خطأ ، ٤ إلى ١٠ اختيار من متعدد)",
+        questions: [
+          {
+            num: 1,
+            type: "tf",
+            text: `${m(`16<sup>-${frac(3,4)}</sup> = 32<sup>-${frac(3,5)}</sup>`)}`,
+            options: ["صح ( a )", "خطأ ( b )"],
+            correct: 0,
+            explanation: `بتحليل الأساسين إلى قوى العدد 2: ${m(`16<sup>-${frac(3,4)}</sup> = (2<sup>4</sup>)<sup>-${frac(3,4)}</sup> = 2<sup>-3</sup> = ${frac(1,8)}`)}، وكذلك ${m(`32<sup>-${frac(3,5)}</sup> = (2<sup>5</sup>)<sup>-${frac(3,5)}</sup> = 2<sup>-3</sup> = ${frac(1,8)}`)}. الطرفان متساويان.`
+          },
+          {
+            num: 2,
+            type: "tf",
+            text: `مجال الدالة ${m(`f(x) = ${frac(1, "x<sup>2</sup>")} ${sqrt("x + 3")}`)} هو ${m(`[-3, ∞)`)}.`,
+            options: ["صح ( a )", "خطأ ( b )"],
+            correct: 1,
+            explanation: `مجال الجذر التربيعي في البسط هو ${m(`[-3, ∞)`)}, وأصفار المقام هي ${m(`{0}`)}, لذا يجب استثناء الصفر فيكون المجال ${m(`[-3, ∞) - {0}`)}.`
+          },
+          {
+            num: 3,
+            type: "tf",
+            text: `الدالة ${m(`y = x${sqrt("x")}`)} دالة زوجية.`,
+            options: ["صح ( a )", "خطأ ( b )"],
+            correct: 1,
+            explanation: `مجال الدالة هو ${m(`[0, ∞)`)} وهو غير متماثل حول الصفر، لذلك الدالة ليست زوجية وليست فردية.`
+          },
+          {
+            num: 4,
+            type: "mcq",
+            text: "التعبير الجذري الذي في أبسط صورة هو:",
+            options: [
+              m(sqrt(frac(2, 3))),
+              m(sqrt("9", "3")),
+              m(frac(2, sqrt("2", "3"))),
+              m(sqrt("216", "3"))
+            ],
+            correct: 1,
+            explanation: `العدد ${m(sqrt("216", "3") + " = 6")}، و ${m(frac(2, sqrt("2", "3")))} يحتوي على جذر في المقام، و ${m(sqrt(frac(2, 3)))} يحتوي على كسر تحت الجذر، بينما ${m(sqrt("9", "3"))} في أبسط صورة.`
+          },
+          {
+            num: 5,
+            type: "mcq",
+            text: `معادلة القطع المكافئ ${m(`y = 2x<sup>2</sup>`)} الذي تم إزاحة رأسه وحدتين يساراً و 4 وحدات لأعلى هي:`,
+            options: [
+              m(`y = 2(x + 2)<sup>2</sup> - 4`),
+              m(`y = (2x + 2)<sup>2</sup> + 4`),
+              m(`y = 2(x - 2)<sup>2</sup> + 4`),
+              m(`y = 2(x + 2)<sup>2</sup> + 4`)
+            ],
+            correct: 3,
+            explanation: `الإزاحة لليسار بمقدار وحدتين تعني ${m(`h = -2`)} أي ${m(`(x + 2)`)}, والإزاحة لأعلى 4 وحدات تعني ${m(`k = +4`)}, فتصبح المعادلة ${m(`y = 2(x + 2)<sup>2</sup> + 4`)}.`
+          },
+          {
+            num: 6,
+            type: "mcq",
+            text: `قيمة ${m("k")} التي تجعل ${m("(x - 1)")} عاملاً من عوامل ${m(`f(x) = (x<sup>2</sup> + x - 2) + 2k`)} هي:`,
+            options: [m("0"), m("1"), m("2"), m(frac(1, 2))],
+            correct: 0,
+            explanation: `حسب نظرية العامل ${m("f(1) = 0")}، وبالتعويض: ${m("(1 + 1 - 2) + 2k = 0 ⇒ 2k = 0 ⇒ k = 0")}.`
+          },
+          {
+            num: 7,
+            type: "mcq",
+            text: `لتكن ${m(`y = 3(${frac(1,2)})<sup>x+1</sup> + 5`)} فإن دالة المرجع لها يمكن أن تكون:`,
+            options: [
+              m(`y = (${frac(1,2)})<sup>x</sup>`),
+              m(`y = 3(2)<sup>x</sup>`),
+              m(`y = 3(2)<sup>-x</sup>`),
+              m(`y = 3(${frac(1,2)})<sup>x+1</sup>`)
+            ],
+            correct: 2,
+            explanation: `بإزالة الإزاحات (الأفقية +1 والرأسية +5) تبقى دالة المرجع الأساسية ${m(`y = 3(${frac(1,2)})<sup>x</sup> = 3(2)<sup>-x</sup>`)}.`
+          },
+          {
+            num: 8,
+            type: "mcq",
+            text: `مفكوك المقدار ${m(`log(${sqrt(frac(8, "x<sup>3</sup>"), "3")})`)} هو:`,
+            options: [
+              m(`log 2 - 3 log x`),
+              m(`${frac(1,3)}(log(8 - x<sup>3</sup>))`),
+              m(`log 2 - log x`),
+              m(`3 log ${frac(8, "x<sup>3</sup>")}`)
+            ],
+            correct: 2,
+            explanation: `نحسب الجذر التكعيبي أولاً: ${m(`${sqrt(frac(8, "x<sup>3</sup>"), "3")} = ${frac(2, "x")}`)}، ثم نطبق قاعدة لوغاريتم القسمة: ${m(`log(${frac(2, "x")}) = log 2 - log x`)}.`
+          },
+          {
+            num: 9,
+            type: "mcq",
+            text: `في المستوى الإحداثي، إذا كان ${m(`${vec("u")} = ⟨${frac(12, 13)}, y⟩`)} متجه وحدة فإن ${m("y")} يساوي:`,
+            options: [
+              m(frac(1, 13)),
+              m(frac(5, 13)),
+              m(frac(sqrt("13"), 13)),
+              m(`±${frac(5, 13)}`)
+            ],
+            correct: 3,
+            explanation: `طول متجه الوحدة يساوي 1: ${m(`(${frac(12, 13)})<sup>2</sup> + y<sup>2</sup> = 1 ⇒ y<sup>2</sup> = 1 - ${frac(144, 169)} = ${frac(25, 169)} ⇒ y = ±${frac(5, 13)}`)}.`
+          },
+          {
+            num: 10,
+            type: "mcq",
+            text: "إذا كان طول الفترة يساوي 40 وحجم المجتمع الإحصائي يساوي 1000، فحجم العينة يساوي:",
+            options: [m("35"), m("25"), m("40"), m("30")],
+            correct: 1,
+            explanation: `حجم العينة = حجم المجتمع ÷ طول الفترة = ${m(`1000 ÷ 40 = 25`)}.`
+          }
+        ]
+      },
+      {
+        id: "2024-2025",
+        shortTitle: "٢٠٢٤ / ٢٠٢٥ م",
+        title: "امتحان الفترة الدراسية الأولى — العام الدراسي ٢٠٢٤ / ٢٠٢٥ م",
+        subtitle: "البنود الموضوعية (١ إلى ٣ صح/خطأ ، ٤ إلى ١٠ اختيار من متعدد)",
+        questions: [
+          {
+            num: 1,
+            type: "tf",
+            text: `${m(`${sqrt("2", "3")} + ${sqrt("3", "3")} = ${sqrt("5", "3")}`)}`,
+            options: ["صح ( a )", "خطأ ( b )"],
+            correct: 1,
+            explanation: "الجذور غير متشابهة (اختلاف المجذور)، لذا لا يمكن جمعها بجمع الأعداد تحت الجذر."
+          },
+          {
+            num: 2,
+            type: "tf",
+            text: `كثيرة الحدود ${m(`f(x) = ax<sup>3</sup> + (a + 2)x<sup>2</sup> + 5`)} هي من الدرجة الثالثة ${m(`∀ a ∈ ℝ`)}.`,
+            options: ["صح ( a )", "خطأ ( b )"],
+            correct: 1,
+            explanation: `عندما ${m("a = 0")} يختفي الحد التكعيبي وتصبح الدالة من الدرجة الثانية، لذا يشترط أن يكون ${m("a ≠ 0")}.`
+          },
+          {
+            num: 3,
+            type: "tf",
+            text: `عامل النمو للدالة ${m(`y = ${frac(1,3)}(2)<sup>2x</sup>`)} هو ${m("2")}.`,
+            options: ["صح ( a )", "خطأ ( b )"],
+            correct: 1,
+            explanation: `نكتب الدالة على الصورة القياسية ${m("y = a · b<sup>x</sup>")}: ${m(`y = ${frac(1,3)}(2<sup>2</sup>)<sup>x</sup> = ${frac(1,3)}(4)<sup>x</sup>`)}، إذن عامل النمو هو ${m("4")} وليس ${m("2")}.`
+          },
+          {
+            num: 4,
+            type: "mcq",
+            text: `إذا كان ${m("x ≠ 0, y ≠ 0")} فإن ${m(`(${sqrt("x<sup>-2</sup>y<sup>4</sup>", "4")})<sup>-2</sup>`)} يساوي:`,
+            options: [
+              m(`|x<sup>-1</sup>|y<sup>2</sup>`),
+              m(`|x|y<sup>-2</sup>`),
+              m(`xy<sup>2</sup>`),
+              m(`x<sup>-2</sup>y<sup>-2</sup>`)
+            ],
+            correct: 1,
+            explanation: `${m(`(${sqrt("x<sup>-2</sup>y<sup>4</sup>", "4")})<sup>-2</sup> = (x<sup>-2</sup>y<sup>4</sup>)<sup>-${frac(2,4)}</sup> = (x<sup>-2</sup>y<sup>4</sup>)<sup>-${frac(1,2)}</sup> = |x|y<sup>-2</sup>`)}.`
+          },
+          {
+            num: 5,
+            type: "mcq",
+            text: `مجال الدالة ${m(`f(x) = ${frac("x<sup>2</sup>", "x<sup>2</sup> + 2x + 1")}`)} هو:`,
+            options: [
+              m("ℝ"),
+              m("ℝ / {-1, 1}"),
+              m("ℝ / {1}"),
+              m("ℝ / {-1}")
+            ],
+            correct: 3,
+            explanation: `نوجد أصفار المقام: ${m(`x<sup>2</sup> + 2x + 1 = (x + 1)<sup>2</sup> = 0 ⇒ x = -1`)}، إذن المجال هو ${m("ℝ / {-1}")}.`
+          },
+          {
+            num: 6,
+            type: "mcq",
+            text: `القيمة الصغرى للدالة ${m(`y = ${frac(1,3)}(3 - x)<sup>2</sup> - 2`)} هي عند النقطة:`,
+            options: [
+              m("(3, -2)"),
+              m("(-3, 2)"),
+              m("(-3, -2)"),
+              m("(3, 2)")
+            ],
+            correct: 0,
+            explanation: `بما أن ${m(`(3 - x)<sup>2</sup> = (x - 3)<sup>2</sup>`)}، فإن إحداثيي رأس القطع المكافئ هما ${m("(3, -2)")}.`
+          },
+          {
+            num: 7,
+            type: "mcq",
+            text: `باقي قسمة ${m(`(x<sup>4</sup> + 2)`)} على ${m("(x - 3)")} هو:`,
+            options: [m("3"), m("81"), m("27"), m("83")],
+            correct: 3,
+            explanation: `حسب نظرية الباقي: الباقي = ${m(`f(3) = 3<sup>4</sup> + 2 = 81 + 2 = 83`)}.`
+          },
+          {
+            num: 8,
+            type: "mcq",
+            text: `إذا كان ${m("log 2 = m")} ، ${m("log 3 = n")} فإن المقدار ${m("m + n - 1")} يساوي:`,
+            options: [
+              m("log 0.06"),
+              m("log 0.6"),
+              m("log 6"),
+              m("log 60")
+            ],
+            correct: 1,
+            explanation: `${m(`m + n - 1 = log 2 + log 3 - log 10 = log(${frac("2 × 3", 10)}) = log(${frac(6, 10)}) = log 0.6`)}.`
+          },
+          {
+            num: 9,
+            type: "mcq",
+            text: `إذا كان ${m(`${vec("L")} = ${vec("AC")} + 2${vec("AB")} - ${vec("BC")}`)} فإن:`,
+            options: [
+              m(`${vec("L")} = ${frac(1,2)}${vec("AB")}`),
+              m(`${vec("L")} = 3${vec("AB")}`),
+              m(`${vec("L")} = -${frac(1,2)}${vec("AB")}`),
+              m(`${vec("L")} = -3${vec("AB")}`)
+            ],
+            correct: 1,
+            explanation: `نعكس إشارة المتجه المطروح: ${m(`- ${vec("BC")} = + ${vec("CB")}`)}، وبحسب قاعدة شال ${m(`${vec("AC")} + ${vec("CB")} = ${vec("AB")}`)}، فيصبح ${m(`${vec("L")} = ${vec("AB")} + 2${vec("AB")} = 3${vec("AB")}`)}.`
+          },
+          {
+            num: 10,
+            type: "mcq",
+            text: "إذا كان حجم العينة يساوي 100 وحجم المجتمع الإحصائي يساوي 2000، فكسر المعاينة يساوي:",
+            options: [m("0.3"), m("0.5"), m("0.05"), m("0.02")],
+            correct: 2,
+            explanation: `كسر المعاينة = حجم العينة ÷ حجم المجتمع = ${m(`100 ÷ 2000 = 0.05`)}.`
+          }
+        ]
+      },
+      {
+        id: "2023-2024",
+        shortTitle: "٢٠٢٣ / ٢٠٢٤ م",
+        title: "امتحان الفترة الدراسية الأولى — العام الدراسي ٢٠٢٣ / ٢٠٢٤ م",
+        subtitle: "البنود الموضوعية (١ إلى ٣ صح/خطأ ، ٤ إلى ١٠ اختيار من متعدد)",
+        questions: [
+          {
+            num: 1,
+            type: "tf",
+            text: `${m(`${sqrt("2", "3")} + ${sqrt("3", "3")} = ${sqrt("5", "3")}`)}`,
+            options: ["صح ( a )", "خطأ ( b )"],
+            correct: 1,
+            explanation: "عبارة خاطئة؛ لا يمكن جمع الجذور ذات المجذورات المختلفة مباشرة."
+          },
+          {
+            num: 2,
+            type: "tf",
+            text: `مجال الدالة ${m(`f(x) = ${sqrt("(x - 2)<sup>2</sup>")}`)} هو ${m("ℝ")}.`,
+            options: ["صح ( a )", "خطأ ( b )"],
+            correct: 0,
+            explanation: `المقدار ${m(`(x - 2)<sup>2</sup> ≥ 0`)} دائماً لجميع الأعداد الحقيقية ${m("x ∈ ℝ")}، لذا فالمجال هو ${m("ℝ")}.`
+          },
+          {
+            num: 3,
+            type: "tf",
+            text: `إذا كانت ${m("(x + 2)")} عاملاً من عوامل الحدودية ${m("g")} فإن ${m("g(-2) = 0")}.`,
+            options: ["صح ( a )", "خطأ ( b )"],
+            correct: 0,
+            explanation: "تطبيق مباشر لنظرية العامل في كثيرات الحدود."
+          },
+          {
+            num: 4,
+            type: "mcq",
+            text: `إذا كان ${m("x ∈ ℝ<sup>-</sup>")} فإن ${m(frac("|x|", "x"))} يساوي:`,
+            options: [m("-1"), m("-x"), m("x"), m(frac(1, "x"))],
+            correct: 0,
+            explanation: `بما أن ${m("x")} عدد سالب فإن ${m("|x| = -x")}، وبالتالي ${m(`${frac("|x|", "x")} = ${frac("-x", "x")} = -1`)}.`
+          },
+          {
+            num: 5,
+            type: "mcq",
+            text: `إذا كان ${m("n > 0")} ، فإن التعبير الذي لا يكافئ ${m(sqrt("4n<sup>2</sup>", "4"))} هو:`,
+            options: [
+              m(sqrt("2n")),
+              m(`(2n)<sup>${frac(1,2)}</sup>`),
+              m(`2n<sup>${frac(1,2)}</sup>`),
+              m(`(4n<sup>2</sup>)<sup>${frac(1,4)}</sup>`)
+            ],
+            correct: 2,
+            explanation: `بتبسيط الجذر: ${m(`${sqrt("4n<sup>2</sup>", "4")} = (2<sup>2</sup>n<sup>2</sup>)<sup>${frac(1,4)}</sup> = (2n)<sup>${frac(1,2)}</sup> = ${sqrt("2n")}`)}، أما ${m(`2n<sup>${frac(1,2)}</sup> = 2${sqrt("n")}`)} فهو لا يكافئه.`
+          },
+          {
+            num: 6,
+            type: "mcq",
+            text: `معادلة القطع المكافئ ${m(`y = 2x<sup>2</sup>`)} الذي تم إزاحة رأسه وحدتين يساراً و 4 وحدات لأعلى هي:`,
+            options: [
+              m(`y = (2x + 2)<sup>2</sup> + 4`),
+              m(`y = 2(x + 2)<sup>2</sup> + 4`),
+              m(`y = 2(x - 2)<sup>2</sup> + 4`),
+              m(`y = 2(x + 2)<sup>2</sup> - 4`)
+            ],
+            correct: 1,
+            explanation: `إزاحة وحدتين لليسار تعطي ${m("(x + 2)")} و 4 وحدات لأعلى تعطي ${m("+ 4")} مع الحفاظ على معامل الاتساع ${m("2")}.`
+          },
+          {
+            num: 7,
+            type: "mcq",
+            text: `تكون الدالة ${m(`f(x) = (a<sup>2</sup> - 4)x<sup>2</sup> - (a - 2)x + 5`)} دالة تربيعية لكل ${m("a")} تنتمي إلى:`,
+            options: [
+              m("ℝ"),
+              m("ℝ - {-2}"),
+              m("ℝ - {2}"),
+              m("ℝ - {-2, 2}")
+            ],
+            correct: 3,
+            explanation: `لكي تكون تربيعية يجب ألا يساوي معامل ${m("x<sup>2</sup>")} الصفر: ${m("a<sup>2</sup> - 4 ≠ 0 ⇒ a ≠ ±2")}، أي ${m("ℝ - {-2, 2}")}.`
+          },
+          {
+            num: 8,
+            type: "mcq",
+            text: `ليكن بيان الدالة ${m(`y = 2b<sup>x</sup>`)} كما في الشكل المقابل، فإن ${m("b")} يمكن أن تساوي:`,
+            visual: svgExpDecay2023,
+            options: [m("-2"), m(frac(1, 2)), m("5"), m("2")],
+            correct: 1,
+            explanation: `البيان يمثل دالة تضاؤل أسي (متناقصة)، لذا يجب أن يكون الأساس محصوراً بين 0 و 1 (${m("0 < b < 1")})، والقيمة المناسبة هي ${m(frac(1, 2))}.`
+          },
+          {
+            num: 9,
+            type: "mcq",
+            text: `إذا كان ${m(`${vec("AM")} = 2(3${vec("i")} - ${vec("j")}) + 3(-2${vec("i")}) - 2${vec("j")}`)} فإن ${m(vec("AM"))} يساوي:`,
+            options: [
+              m(`2${vec("i")} - 3${vec("j")}`),
+              m(`3${vec("i")} - 2${vec("j")}`),
+              m(`-4${vec("j")}`),
+              m(`6${vec("i")} - 6${vec("j")}`)
+            ],
+            correct: 2,
+            explanation: `بفك الأقواس وتجميع المركبات: ${m(`6${vec("i")} - 2${vec("j")} - 6${vec("i")} - 2${vec("j")} = 0${vec("i")} - 4${vec("j")} = -4${vec("j")}`)}.`
+          },
+          {
+            num: 10,
+            type: "mcq",
+            text: "القيمة المعيارية للمفردة 14 مقارنة بقيم بيانات حيث المتوسط الحسابي 12.5 والانحراف المعياري 6 هي:",
+            options: [m("-2.5"), m("2.5"), m("-0.25"), m("0.25")],
+            correct: 3,
+            explanation: `القيمة المعيارية ${m(`z = ${frac("14 - 12.5", 6)} = ${frac(1.5, 6)} = 0.25`)}.`
+          }
+        ]
+      },
+      {
+        id: "2022-2023",
+        shortTitle: "٢٠٢٢ / ٢٠٢٣ م",
+        title: "امتحان الفترة الدراسية الأولى — العام الدراسي ٢٠٢٢ / ٢٠٢٣ م",
+        subtitle: "البنود الموضوعية (١ إلى ٣ صح/خطأ ، ٤ إلى ١٠ اختيار من متعدد)",
+        questions: [
+          {
+            num: 1,
+            type: "tf",
+            text: `${m(`16<sup>-${frac(3,4)}</sup> = 32<sup>-${frac(3,5)}</sup>`)}`,
+            options: ["صح ( a )", "خطأ ( b )"],
+            correct: 0,
+            explanation: `كلا الطرفين يساوي ${m(`2<sup>-3</sup> = ${frac(1,8)}`)}، فالعبارة صحيحة.`
+          },
+          {
+            num: 2,
+            type: "tf",
+            text: `الدالة ${m(`f(x) = π<sup>2</sup> - x`)} هي دالة تربيعية.`,
+            options: ["صح ( a )", "خطأ ( b )"],
+            correct: 1,
+            explanation: `الرمز ${m("π<sup>2</sup>")} يمثل عدداً ثابتاً، وأعلى أس للمتغير ${m("x")} هو 1، لذا فهي دالة خطية وليست تربيعية.`
+          },
+          {
+            num: 3,
+            type: "tf",
+            text: `الدالة ${m(`y = x${sqrt("x")}`)} دالة زوجية.`,
+            options: ["صح ( a )", "خطأ ( b )"],
+            correct: 1,
+            explanation: `مجالها ${m("[0, ∞)")} غير متماثل حول الصفر، فليست زوجية.`
+          },
+          {
+            num: 4,
+            type: "mcq",
+            text: `إذا كان ${m("n > 0")} فإن التعبير الذي لا يكافئ ${m(sqrt("4n<sup>2</sup>", "4"))} هو:`,
+            options: [
+              m(`(4n<sup>2</sup>)<sup>${frac(1,4)}</sup>`),
+              m(`2n<sup>${frac(1,2)}</sup>`),
+              m(`(2n)<sup>${frac(1,2)}</sup>`),
+              m(sqrt("2n"))
+            ],
+            correct: 1,
+            explanation: `التعبير ${m(`2n<sup>${frac(1,2)}</sup>`)} يساوي ${m(`2${sqrt("n")}`)} بينما بقية الخيارات تساوي ${m(sqrt("2n"))}.`
+          },
+          {
+            num: 5,
+            type: "mcq",
+            text: `القيمة الصغرى للدالة ${m(`y = ${frac(1,3)}(3 - x)<sup>2</sup> - 2`)} هي عند النقطة:`,
+            options: [
+              m("(3, -2)"),
+              m("(-3, 2)"),
+              m("(-3, -2)"),
+              m("(3, 2)")
+            ],
+            correct: 0,
+            explanation: `رأس القطع المكافئ المفتوح لأعلى هو ${m("(3, -2)")}.`
+          },
+          {
+            num: 6,
+            type: "mcq",
+            text: `إذا انتمت النقطة ${m("A(2, 3)")} إلى بيان دالة فإن النقطة التي تنتمي إلى بيان معكوس تلك الدالة هي:`,
+            options: [
+              m("(-2, 3)"),
+              m("(2, -3)"),
+              m("(3, -2)"),
+              m("(3, 2)")
+            ],
+            correct: 3,
+            explanation: `لإيجاد النقطة المناظرة في معكوس الدالة نبدل الإحداثيين ${m("(x, y) ↦ (y, x)")} فتصبح ${m("(3, 2)")}.`
+          },
+          {
+            num: 7,
+            type: "mcq",
+            text: `قيمة ${m("k")} التي تجعل ${m("(x - 1)")} عاملاً من عوامل ${m(`f(x) = (x<sup>2</sup> + x - 2) + 2k`)} هي:`,
+            options: [m("1"), m("2"), m("0"), m(frac(1, 2))],
+            correct: 2,
+            explanation: `${m("f(1) = (1 + 1 - 2) + 2k = 0 ⇒ k = 0")}.`
+          },
+          {
+            num: 8,
+            type: "mcq",
+            text: `${m(`(x + 1)<sup>3</sup>`)} يساوي:`,
+            options: [
+              m(`x<sup>3</sup> + 1`),
+              m(`x<sup>3</sup> + 3x<sup>2</sup> + 3x + 1`),
+              m(`(x + 1)(x<sup>2</sup> + x + 1)`),
+              m(`x<sup>3</sup> + x<sup>2</sup> + x + 1`)
+            ],
+            correct: 1,
+            explanation: `حسب متطابقة مكعب مجموع حدين: ${m(`(a + b)<sup>3</sup> = a<sup>3</sup> + 3a<sup>2</sup>b + 3ab<sup>2</sup> + b<sup>3</sup>`)}.`
+          },
+          {
+            num: 9,
+            type: "mcq",
+            text: `قيمة ${m("a")} التي تجعل بيان الدالة ${m(`y = 8(${frac(1,2)})<sup>(a+2)x</sup> + 3`)} خطاً أفقياً هي:`,
+            options: [m("-3"), m("0"), m("-8"), m("-2")],
+            correct: 3,
+            explanation: `لكي تصبح الدالة ثابتة (خطاً أفقياً) يجب أن يساوي الأس صفراً: ${m("a + 2 = 0 ⇒ a = -2")} فتصبح ${m("y = 8(1) + 3 = 11")}.`
+          },
+          {
+            num: 10,
+            type: "mcq",
+            text: "إذا كان حجم العينة يساوي 100 وحجم المجتمع الإحصائي يساوي 2000، فكسر المعاينة يساوي:",
+            options: [m("0.3"), m("0.5"), m("0.05"), m("0.02")],
+            correct: 2,
+            explanation: `كسر المعاينة = ${m(`100 ÷ 2000 = 0.05`)}.`
+          }
+        ]
+      },
+      {
+        id: "2021-2022",
+        shortTitle: "٢٠٢١ / ٢٠٢٢ م",
+        title: "امتحان الفترة الدراسية الأولى — العام الدراسي ٢٠٢١ / ٢٠٢٢ م",
+        subtitle: "البنود الموضوعية (١ إلى ٣ صح/خطأ ، ٤ إلى ١٠ اختيار من متعدد)",
+        questions: [
+          {
+            num: 1,
+            type: "tf",
+            text: `مجموعة حل المعادلة ${m(`7<sup>3 - x</sup> = 1`)} هي ${m("{3}")}.`,
+            options: ["صح ( a )", "خطأ ( b )"],
+            correct: 0,
+            explanation: `بما أن ${m(`7<sup>3 - x</sup> = 7<sup>0</sup>`)} فإن ${m("3 - x = 0 ⇒ x = 3")}.`
+          },
+          {
+            num: 2,
+            type: "tf",
+            text: `الدالة ${m(`y = x${sqrt("x")}`)} دالة زوجية.`,
+            options: ["صح ( a )", "خطأ ( b )"],
+            correct: 1,
+            explanation: "عبارة خاطئة لأن مجال الدالة غير متماثل حول الصفر."
+          },
+          {
+            num: 3,
+            type: "tf",
+            text: `منحنى القطع المكافئ ${m(`y = (-x + 2)<sup>2</sup> + 3`)} يمر بالنقطة ${m("P(2, 3)")}.`,
+            options: ["صح ( a )", "خطأ ( b )"],
+            correct: 0,
+            explanation: `بالتعويض عن ${m("x = 2")} في المعادلة: ${m(`y = (-2 + 2)<sup>2</sup> + 3 = 0 + 3 = 3`)}، فالنقطة تحقق المعادلة.`
+          },
+          {
+            num: 4,
+            type: "mcq",
+            text: `إذا كان ${m("x ≠ 0, y ≠ 0")} فإن ${m(`(${sqrt("x<sup>-2</sup>y<sup>4</sup>", "4")})<sup>-2</sup> =`)}`,
+            options: [
+              m(`|x<sup>-1</sup>|y<sup>2</sup>`),
+              m(`|x|y<sup>-2</sup>`),
+              m(`xy<sup>2</sup>`),
+              m(`x<sup>-2</sup>y<sup>2</sup>`)
+            ],
+            correct: 1,
+            explanation: `بتبسيط الأسس والجذور نحصل على ${m(`|x|y<sup>-2</sup>`)}.`
+          },
+          {
+            num: 5,
+            type: "mcq",
+            text: `إذا كان ${m("0")} هو باقي قسمة ${m(`f(x) = 2x<sup>3</sup> - 4x<sup>2</sup> + Kx - 1`)} على ${m("(x + 1)")} فإن ${m("K")} تساوي:`,
+            options: [m("3"), m("-3"), m("7"), m("-7")],
+            correct: 3,
+            explanation: `${m(`f(-1) = 0 ⇒ 2(-1)<sup>3</sup> - 4(-1)<sup>2</sup> + K(-1) - 1 = 0 ⇒ -2 - 4 - K - 1 = 0 ⇒ -7 - K = 0 ⇒ K = -7`)}.`
+          },
+          {
+            num: 6,
+            type: "mcq",
+            text: `مجال الدالة ${m(`y = log(x<sup>2</sup> + 1)`)} هو:`,
+            options: [
+              m("[1, ∞)"),
+              m("(1, ∞)"),
+              m("ℝ<sup>+</sup>"),
+              m("ℝ")
+            ],
+            correct: 3,
+            explanation: `المقدار ${m(`x<sup>2</sup> + 1 > 0`)} دائماً لجميع قيم ${m("x ∈ ℝ")}، لذا فالمجال هو ${m("ℝ")}.`
+          },
+          {
+            num: 7,
+            type: "mcq",
+            text: "إذا كان حجم العينة يساوي 100 وحجم المجتمع الإحصائي يساوي 2000 فإن كسر المعاينة يساوي:",
+            options: [m("0.3"), m("0.5"), m("0.05"), m("0.02")],
+            correct: 2,
+            explanation: `كسر المعاينة = ${m(`100 ÷ 2000 = 0.05`)}.`
+          },
+          {
+            num: 8,
+            type: "mcq",
+            text: "إذا كان طول الفترة يساوي 40 وحجم المجتمع الإحصائي يساوي 1000 فإن حجم العينة يساوي:",
+            options: [m("35"), m("25"), m("40"), m("30")],
+            correct: 1,
+            explanation: `حجم العينة = ${m(`1000 ÷ 40 = 25`)}.`
+          },
+          {
+            num: 9,
+            type: "mcq",
+            text: "يتوفر في العينة المنتظمة:",
+            options: [
+              "شرط الانتظام فقط",
+              "شرط العشوائية والانتظام",
+              "ليس أياً مما سبق",
+              "شرط العشوائية فقط"
+            ],
+            correct: 1,
+            explanation: "تعتمد العينة العشوائية المنتظمة على اختيار نقطة البداية عشوائياً ثم الانتظام بفترات ثابتة، لذا يتوفر فيها شرطا العشوائية والانتظام معاً."
+          },
+          {
+            num: 10,
+            type: "mcq",
+            text: "البيانات الكمية تكون:",
+            options: [
+              "مرتبة فقط",
+              "اسمية أو مرتبة",
+              "مستمرة فقط",
+              "متقطعة أو مستمرة"
+            ],
+            correct: 3,
+            explanation: "تنقسم البيانات الكمية (العددية) إلى بيانات متقطعة (منفصلة) وبيانات مستمرة (متصلة)."
+          }
+        ]
+      },
+      {
+        id: "2019-2020",
+        shortTitle: "٢٠١٩ / ٢٠٢٠ م",
+        title: "امتحان الفترة الدراسية الأولى — العام الدراسي ٢٠١٩ / ٢٠٢٠ م",
+        subtitle: "البنود الموضوعية (١ إلى ٤ صح/خطأ ، ٥ إلى ١٤ اختيار من متعدد)",
+        questions: [
+          {
+            num: 1,
+            type: "tf",
+            text: `المقدار ${m(`${sqrt("2", "3")} + ${sqrt("3", "3")}`)} يساوي ${m(sqrt("5", "3"))}.`,
+            options: ["صح ( a )", "خطأ ( b )"],
+            correct: 1,
+            explanation: "عبارة خاطئة؛ لا تُجمع الجذور ذات المجذورات المختلفة."
+          },
+          {
+            num: 2,
+            type: "tf",
+            text: "إذا مر بيان دالة بنقطة الأصل فإن بيان معكوسها يمر أيضاً بنقطة الأصل.",
+            options: ["صح ( a )", "خطأ ( b )"],
+            correct: 0,
+            explanation: `انعكاس نقطة الأصل ${m("(0, 0)")} حول المستقيم ${m("y = x")} هو النقطة ${m("(0, 0)")} نفسها.`
+          },
+          {
+            num: 3,
+            type: "tf",
+            text: `الدالة ${m(`f : [-3, 3] → ℝ , f(x) = x<sup>5</sup>`)} دالة فردية.`,
+            options: ["صح ( a )", "خطأ ( b )"],
+            correct: 0,
+            explanation: `المجال ${m("[-3, 3]")} متماثل حول الصفر و ${m(`f(-x) = (-x)<sup>5</sup> = -x<sup>5</sup> = -f(x)`)}.`
+          },
+          {
+            num: 4,
+            type: "tf",
+            text: `الدالة ${m(`y = 3(2)<sup>x</sup>`)} تمثل تضاؤلاً أسياً.`,
+            options: ["صح ( a )", "خطأ ( b )"],
+            correct: 1,
+            explanation: `بما أن الأساس ${m("b = 2 > 1")} فإن الدالة تمثل نمواً أسياً وليس تضاؤلاً.`
+          },
+          {
+            num: 5,
+            type: "mcq",
+            text: `إذا كان ${m("x ≠ 0 , y ≠ 0")} فإن التعبير ${m(`(${sqrt("x<sup>-2</sup>y<sup>4</sup>", "4")})<sup>-2</sup>`)} يساوي:`,
+            options: [
+              m(`|x<sup>-1</sup>|y<sup>2</sup>`),
+              m(`|x|y<sup>-2</sup>`),
+              m(`xy<sup>2</sup>`),
+              m(`x<sup>-2</sup>y<sup>2</sup>`)
+            ],
+            correct: 1,
+            explanation: `تبسيط الأسس والجذور يعطي ${m(`|x|y<sup>-2</sup>`)}.`
+          },
+          {
+            num: 6,
+            type: "mcq",
+            text: `مجموعة حل المتباينة ${m(`${frac("(x<sup>2</sup> + 1)(x - 3)", "x - 3")} > 0`)} هي:`,
+            options: [
+              m("ℝ"),
+              m("ℝ<sup>*</sup>"),
+              m("ℝ - {3}"),
+              m("ℝ - {0, 3}")
+            ],
+            correct: 2,
+            explanation: `نستثني صفر المقام ${m("x = 3")} أولاً، وبعد الاختصار نحصل على ${m(`x<sup>2</sup> + 1 > 0`)} وهي محققة دائماً، فالحل ${m("ℝ - {3}")}.`
+          },
+          {
+            num: 7,
+            type: "mcq",
+            text: `معادلة محور التماثل للقطع المكافئ ${m(`y = x<sup>2</sup> - 6x + 2`)} هي:`,
+            options: [
+              m("x = 12"),
+              m("x = 6"),
+              m("x = 3"),
+              m("x = 2")
+            ],
+            correct: 2,
+            explanation: `معادلة محور التماثل ${m(`x = ${frac("-b", "2a")} = ${frac("-(-6)", "2(1)")} = 3`)}.`
+          },
+          {
+            num: 8,
+            type: "mcq",
+            text: `سلوك نهاية الدالة ${m(`f(x) = x<sup>4</sup> - 2x<sup>5</sup>`)} هو:`,
+            options: [
+              m("(↗ , ↘)"),
+              m("(↘ , ↘)"),
+              m("(↗ , ↗)"),
+              m("(↘ , ↗)")
+            ],
+            correct: 0,
+            explanation: `الحد الرئيسي هو ${m("-2x<sup>5</sup>")} (درجته فردية 5 ومعامله سالب -2)، لذا فعند اليسار تتجه للأعلى وعند اليمين تتجه للأسفل ${m("(↗ , ↘)")}.`
+          },
+          {
+            num: 9,
+            type: "mcq",
+            text: `قيمة ${m("k")} التي تجعل ${m("(x - 1)")} عاملاً من عوامل ${m(`f(x) = (x<sup>2</sup> + x - 2) + 2k`)} هي:`,
+            options: [m("0"), m(frac(1, 2)), m("2"), m("1")],
+            correct: 0,
+            explanation: `${m("f(1) = 0 ⇒ (1 + 1 - 2) + 2k = 0 ⇒ k = 0")}.`
+          },
+          {
+            num: 10,
+            type: "mcq",
+            text: `قيمة ${m("a")} التي تجعل بيان الدالة ${m(`y = 8(${frac(1,2)})<sup>(a+2)x</sup> - 3`)} خطاً أفقياً هي:`,
+            options: [m("0"), m("-8"), m("-2"), m("-3")],
+            correct: 2,
+            explanation: `بوضع الأس مساوياً للصفر: ${m("a + 2 = 0 ⇒ a = -2")}.`
+          },
+          {
+            num: 11,
+            type: "mcq",
+            text: `إذا كان ${m("log 3 = x")} ، ${m("log 5 = y")} فإن ${m("log 45")} تساوي:`,
+            options: [
+              m("x + y"),
+              m("yx"),
+              m("x + 2y"),
+              m("2x + y")
+            ],
+            correct: 3,
+            explanation: `${m(`log 45 = log(9 × 5) = log(3<sup>2</sup>) + log 5 = 2 log 3 + log 5 = 2x + y`)}.`
+          },
+          {
+            num: 12,
+            type: "mcq",
+            text: `في المستوى الإحداثي إذا كان ${m(`${vec("U")} = ⟨-2, 2⟩`)} فإن قياس الزاوية التي يصنعها ${m(vec("U"))} مع الاتجاه الموجب لمحور السينات يساوي:`,
+            options: [
+              m("135°"),
+              m("225°"),
+              m("-45°"),
+              m("45°")
+            ],
+            correct: 0,
+            explanation: `المتجه يقع في الربع الثاني (${m("x < 0, y > 0")}) وزاوية الإسناد ${m("45°")}، إذن ${m("θ = 180° - 45° = 135°")}.`
+          },
+          {
+            num: 13,
+            type: "mcq",
+            text: `ليكن ${m(`${vec("A")} = ⟨-4, 3⟩`)} فإن المتجه المتعامد مع ${m(vec("A"))} هو:`,
+            options: [
+              m("⟨3, -4⟩"),
+              m("⟨4, 3⟩"),
+              m(`⟨2, -${frac(3,2)}⟩`),
+              m(`⟨${frac(3,2)}, 2⟩`)
+            ],
+            correct: 3,
+            explanation: `شرط التعامد هو أن يساوي الضرب الداخلي صفراً: ${m(`(-4)(${frac(3,2)}) + (3)(2) = -6 + 6 = 0`)}.`
+          },
+          {
+            num: 14,
+            type: "mcq",
+            text: `الفترة ${m("[x̄ - 2σ , x̄ + 2σ]")} في التوزيع الطبيعي تحتوي على:`,
+            options: [
+              "68% من البيانات",
+              "99.7% من البيانات",
+              "90% من البيانات",
+              "95% من البيانات"
+            ],
+            correct: 3,
+            explanation: "وفق القاعدة التجريبية للتوزيع الطبيعي، تقع 95% من البيانات ضمن انحرافين معياريين من المتوسط."
+          }
+        ]
+      },
+      {
+        id: "2018-2019",
+        shortTitle: "٢٠١٨ / ٢٠١٩ م",
+        title: "امتحان الفترة الدراسية الأولى — العام الدراسي ٢٠١٨ / ٢٠١٩ م",
+        subtitle: "البنود الموضوعية (١ إلى ٤ صح/خطأ ، ٥ إلى ١٤ اختيار من متعدد)",
+        questions: [
+          {
+            num: 1,
+            type: "tf",
+            text: `الدالة ${m(`y = (x - 6)<sup>4</sup>`)} دالة زوجية.`,
+            options: ["صح ( a )", "خطأ ( b )"],
+            correct: 1,
+            explanation: `${m(`f(-x) = (-x - 6)<sup>4</sup> = (x + 6)<sup>4</sup> ≠ f(x)`)}, لذا فهي ليست زوجية.`
+          },
+          {
+            num: 2,
+            type: "tf",
+            text: `إذا كان ${m("log(x - 5) = 0")} فإن ${m("x = 6")}.`,
+            options: ["صح ( a )", "خطأ ( b )"],
+            correct: 0,
+            explanation: `نحول للصورة الأسية: ${m(`x - 5 = 10<sup>0</sup> = 1 ⇒ x = 6`)}.`
+          },
+          {
+            num: 3,
+            type: "tf",
+            text: `حيث ${m("x > 0")} فإن ${m(`(x<sup>-${frac(1,2)}</sup>)(x<sup>${frac(1,3)}</sup>) = x<sup>-${frac(1,6)}</sup>`)}.`,
+            options: ["صح ( a )", "خطأ ( b )"],
+            correct: 0,
+            explanation: `عند ضرب الأساسات المتشابهة نجمع الأسس: ${m(`-${frac(1,2)} + ${frac(1,3)} = -${frac(3,6)} + ${frac(2,6)} = -${frac(1,6)}`)}.`
+          },
+          {
+            num: 4,
+            type: "tf",
+            text: `الدالة ${m(`f(x) = ${frac("|x|", "x")} + x`)} هي دالة خطية.`,
+            options: ["صح ( a )", "خطأ ( b )"],
+            correct: 1,
+            explanation: `الدالة غير معرفة عند ${m("x = 0")} وهي دالة متفرعة ذات جزأين، وليست دالة خطية.`
+          },
+          {
+            num: 5,
+            type: "mcq",
+            text: `إذا كان باقي قسمة ${m(`f(x) = x<sup>3</sup> - x<sup>2</sup> - 2x - k`)} على ${m("(x - 3)")} هو ${m("4")} فإن ${m("k")} تساوي:`,
+            options: [m("-8"), m("2"), m("8"), m("12")],
+            correct: 2,
+            explanation: `${m(`f(3) = 4 ⇒ 3<sup>3</sup> - 3<sup>2</sup> - 2(3) - k = 4 ⇒ 27 - 9 - 6 - k = 4 ⇒ 12 - k = 4 ⇒ k = 8`)}.`
+          },
+          {
+            num: 6,
+            type: "mcq",
+            text: "إذا كان طول الفترة يساوي 40 وحجم المجتمع الإحصائي يساوي 2000 فإن حجم العينة يساوي:",
+            options: [m("10"), m("30"), m("40"), m("50")],
+            correct: 3,
+            explanation: `حجم العينة = ${m(`2000 ÷ 40 = 50`)}.`
+          },
+          {
+            num: 7,
+            type: "mcq",
+            text: `إذا كان ${m("x > 0")} ، فإن التعبير ${m(frac(`(x<sup>${frac(5,3)}</sup>)(40<sup>${frac(1,3)}</sup>)`, `(5x<sup>2</sup>)<sup>${frac(1,3)}</sup>`))} يساوي:`,
+            options: [
+              m("8x"),
+              m(`${frac(8,5)}x`),
+              m("2x"),
+              m(`${frac(1,5)}x`)
+            ],
+            correct: 2,
+            explanation: `${m(`(${frac(40, 5)})<sup>${frac(1,3)}</sup> · x<sup>${frac(5,3)} - ${frac(2,3)}</sup> = 8<sup>${frac(1,3)}</sup> · x<sup>1</sup> = 2x`)}.`
+          },
+          {
+            num: 8,
+            type: "mcq",
+            text: `${m("2 ln 3 - ln 3")} على شكل لوغاريتم واحد تكتب:`,
+            options: [
+              m(frac("ln 3", 2)),
+              m("3 ln 2"),
+              m("ln 3"),
+              m("2")
+            ],
+            correct: 2,
+            explanation: `بطرح الحدين المتشابهين: ${m("2 ln 3 - ln 3 = ln 3")}.`
+          },
+          {
+            num: 9,
+            type: "mcq",
+            text: `مفكوك المقدار ${m(`log(${sqrt(frac(8, "x<sup>3</sup>"), "3")})`)} هو:`,
+            options: [
+              m("log 2 - 3 log x"),
+              m(`${frac(1,3)}(log(8 - x<sup>3</sup>))`),
+              m(`3 log ${frac(8, "x<sup>3</sup>")}`),
+              m("log 2 - log x")
+            ],
+            correct: 3,
+            explanation: `${m(`log(${frac(2, "x")}) = log 2 - log x`)}.`
+          },
+          {
+            num: 10,
+            type: "mcq",
+            text: `بيان الدالة ${m(`y = ${sqrt("x + 2")} - 2`)} هو انسحاب لبيان الدالة ${m(`y = ${sqrt("x")}`)}:`,
+            options: [
+              "وحدتين إلى اليسار ووحدتين للأسفل",
+              "وحدتين إلى اليسار ووحدتين للأعلى",
+              "وحدتين إلى اليمين ووحدتين للأسفل",
+              "وحدتين إلى اليمين ووحدتين للأعلى"
+            ],
+            correct: 0,
+            explanation: `المقدار ${m("+2")} داخل الجذر يعني إزاحة وحدتين لليسار، و ${m("-2")} خارج الجذر يعني إزاحة وحدتين للأسفل.`
+          },
+          {
+            num: 11,
+            type: "mcq",
+            text: `مجال الدالة ${m(`f(x) = ${frac("x<sup>2</sup> - 16", sqrt("x - 4", "3"))}`)} هو:`,
+            options: [
+              m("ℝ / {-4, 4}"),
+              m("(-4, 4)"),
+              m("ℝ / {-4}"),
+              m("ℝ / {4}")
+            ],
+            correct: 3,
+            explanation: `الجذر التكعيبي معرف لجميع الأعداد الحقيقية، لذا نستثني فقط صفر المقام ${m("x - 4 = 0 ⇒ x = 4")}.`
+          },
+          {
+            num: 12,
+            type: "mcq",
+            text: `فإن ${m(`${vec("L")} = ${vec("AC")} + 2${vec("AB")} - ${vec("BC")}`)} إذا كان:`,
+            options: [
+              m(`${vec("L")} = ${frac(1,2)}${vec("AC")}`),
+              m(`${vec("L")} = -${frac(1,2)}${vec("AB")}`),
+              m(`${vec("L")} = -3${vec("AB")}`),
+              m(`${vec("L")} = 3${vec("AB")}`)
+            ],
+            correct: 3,
+            explanation: `${m(`${vec("AC")} + ${vec("CB")} + 2${vec("AB")} = ${vec("AB")} + 2${vec("AB")} = 3${vec("AB")}`)}.`
+          },
+          {
+            num: 13,
+            type: "mcq",
+            text: "سلوك نهاية الدالة في الشكل المقابل هو:",
+            visual: svgQuarticEnd2018,
+            options: [
+              m("(↗ , ↗)"),
+              m("(↘ , ↘)"),
+              m("(↗ , ↘)"),
+              m("(↘ , ↗)")
+            ],
+            correct: 0,
+            explanation: `يتضح من الرسم أن كلا طرفي المنحنى يتجهان للأعلى نحو ${m("+∞")}، إذن السلوك هو ${m("(↗ , ↗)")}.`
+          },
+          {
+            num: 14,
+            type: "mcq",
+            text: `لنأخذ في المستوى الإحداثي النقاط ${m("A(5, -3), B(1, 3), C(x, y)")} إذا كان ${m(`${vec("AB")} = ${vec("AC")}`)} فإن ${m("(x, y)")} يساوي:`,
+            options: [
+              m("(3, 1)"),
+              m("(1, 3)"),
+              m("(1, 9)"),
+              m("(-5, -13)")
+            ],
+            correct: 1,
+            explanation: `بما أن المتجهين متساويان ولهما نفس نقطة البداية ${m("A")} فإن نقطة النهاية ${m("C")} تنطبق على ${m("B(1, 3)")}.`
+          }
+        ]
+      },
+      {
+        id: "2017-2018",
+        shortTitle: "٢٠١٧ / ٢٠١٨ م",
+        title: "امتحان الفترة الدراسية الأولى — العام الدراسي ٢٠١٧ / ٢٠١٨ م",
+        subtitle: "البنود الموضوعية (١ إلى ٢ صح/خطأ ، ٣ إلى ١٠ اختيار من متعدد)",
+        questions: [
+          {
+            num: 1,
+            type: "tf",
+            text: `${m(`${sqrt("2", "3")} + ${sqrt("3", "3")} = ${sqrt("5", "3")}`)}`,
+            options: ["صح ( a )", "خطأ ( b )"],
+            correct: 1,
+            explanation: "عبارة خاطئة؛ لا يمكن جمع الجذور المختلفة بجمع ما تحتها."
+          },
+          {
+            num: 2,
+            type: "tf",
+            text: `مجال الدالة ${m(`f(x) = ${frac(3, sqrt("2x - 6"))}`)} هو ${m("(3, ∞)")}.`,
+            options: ["صح ( a )", "خطأ ( b )"],
+            correct: 0,
+            explanation: `لوجود الجذر التربيعي في المقام يجب أن يكون ما تحته موجباً تماماً: ${m("2x - 6 > 0 ⇒ x > 3")} أي ${m("(3, ∞)")}.`
+          },
+          {
+            num: 3,
+            type: "mcq",
+            text: `إذا كان باقي قسمة ${m(`f(x) = x<sup>4</sup> - x<sup>2</sup> + x - k`)} على ${m("(x - 1)")} هو ${m("3")} فإن قيمة ${m("k")} تساوي:`,
+            options: [m("2"), m(`-${frac(1,2)}`), m("-2"), m(frac(1,2))],
+            correct: 2,
+            explanation: `${m("f(1) = 3 ⇒ 1 - 1 + 1 - k = 3 ⇒ 1 - k = 3 ⇒ k = -2")}.`
+          },
+          {
+            num: 4,
+            type: "mcq",
+            text: `مجموعة حل المعادلة ${m(`${sqrt("x - 2", "3")} = ${sqrt("x - 2")}`)} هي:`,
+            options: [
+              m("{2}"),
+              m("{1, 2}"),
+              m("{2, 3}"),
+              m("{1, 2, 3}")
+            ],
+            correct: 2,
+            explanation: `برفع الطرفين للأس 6: ${m(`(x - 2)<sup>2</sup> = (x - 2)<sup>3</sup>`)}، ومنها إما ${m("x - 2 = 0 ⇒ x = 2")} أو ${m("x - 2 = 1 ⇒ x = 3")}.`
+          },
+          {
+            num: 5,
+            type: "mcq",
+            text: `تكون الدالة ${m(`f(x) = (a<sup>2</sup> - 4)x<sup>2</sup> - (a - 2)x + 5`)} دالة تربيعية لكل ${m("a")} تنتمي إلى:`,
+            options: [
+              m("ℝ"),
+              m("ℝ - {-2, 2}"),
+              m("ℝ - {2}"),
+              m("ℝ - {-2}")
+            ],
+            correct: 1,
+            explanation: `يشترط أن يكون ${m("a<sup>2</sup> - 4 ≠ 0 ⇒ a ≠ ±2")}.`
+          },
+          {
+            num: 6,
+            type: "mcq",
+            text: `سلوك نهاية الدالة ${m(`f(x) = ${frac(1,2)}x<sup>4</sup> - 2`)} هو:`,
+            options: [
+              m("(↗ , ↗)"),
+              m("(↘ , ↘)"),
+              m("(↗ , ↘)"),
+              m("(↘ , ↗)")
+            ],
+            correct: 0,
+            explanation: `الدرجة زوجية (4) والمعامل الرئيسي موجب (${m(frac(1,2))})، لذا يتجه الطرفان للأعلى ${m("(↗ , ↗)")}.`
+          },
+          {
+            num: 7,
+            type: "mcq",
+            text: `معكوس الدالة ${m(`y = log<sub>2</sub> x`)} هو:`,
+            options: [
+              m(`y = log x<sup>2</sup>`),
+              m(`y = x<sup>2</sup>`),
+              m(`y = 2<sup>x</sup>`),
+              m(`y = log 2<sup>x</sup>`)
+            ],
+            correct: 2,
+            explanation: `الدالة الأسية ${m(`y = 2<sup>x</sup>`)} هي المعكوس المباشر للدالة اللوغاريتمية ${m(`y = log<sub>2</sub> x`)}.`
+          },
+          {
+            num: 8,
+            type: "mcq",
+            text: `إذا كان ${m("log 3 = x")} ، ${m("log 5 = y")} فإن ${m("log 45")} تساوي:`,
+            options: [
+              m("x + y"),
+              m("2y + x"),
+              m("2x + y"),
+              m(`x<sup>2</sup>y`)
+            ],
+            correct: 2,
+            explanation: `${m("log 45 = log(9 × 5) = 2 log 3 + log 5 = 2x + y")}.`
+          },
+          {
+            num: 9,
+            type: "mcq",
+            text: `إذا كان ${m(`${vec("u")} = ⟨-3, m⟩`)} و ${m(`${vec("v")} = ⟨2, 18⟩`)} متجهين متعامدين (${m(`${vec("u")} ⊥ ${vec("v")}`)}) فإن ${m("m")} تساوي:`,
+            options: [m("-3"), m(`-${frac(1,3)}`), m("3"), m(frac(1,3))],
+            correct: 3,
+            explanation: `${m(`${vec("u")} · ${vec("v")} = 0 ⇒ (-3)(2) + 18m = 0 ⇒ 18m = 6 ⇒ m = ${frac(1,3)}`)}.`
+          },
+          {
+            num: 10,
+            type: "mcq",
+            text: "القيمة المعيارية للمفردة 18 من بيانات هي 0.75 والانحراف المعياري 8 فإن المتوسط الحسابي يساوي:",
+            options: [m("24"), m("12"), m("-12"), m("-24")],
+            correct: 1,
+            explanation: `${m(`0.75 = ${frac("18 - x̄", 8)} ⇒ 18 - x̄ = 6 ⇒ x̄ = 12`)}.`
+          }
+        ]
+      },
+      {
+        id: "2016-2017",
+        shortTitle: "٢٠١٦ / ٢٠١٧ م",
+        title: "امتحان الفترة الدراسية الأولى — العام الدراسي ٢٠١٦ / ٢٠١٧ م",
+        subtitle: "البنود الموضوعية (١ إلى ٢ صح/خطأ ، ٣ إلى ١٠ اختيار من متعدد)",
+        questions: [
+          {
+            num: 1,
+            type: "tf",
+            text: `${m(`${sqrt(sqrt("x"), "4")} = x , x > 0`)}`,
+            options: ["صح ( a )", "خطأ ( b )"],
+            correct: 1,
+            explanation: `نضرب دليلي الجذرين: ${m(`${sqrt(sqrt("x"), "4")} = ${sqrt("x", "8")} = x<sup>${frac(1,8)}</sup> ≠ x`)}.`
+          },
+          {
+            num: 2,
+            type: "tf",
+            text: "إذا مر بيان دالة بنقطة الأصل فإن بيان معكوسها لا يمر بنقطة الأصل.",
+            options: ["صح ( a )", "خطأ ( b )"],
+            correct: 1,
+            explanation: `عبارة خاطئة؛ لأن انعكاس ${m("(0, 0)")} هو ${m("(0, 0)")} فيمر بيان معكوسها بنقطة الأصل أيضاً.`
+          },
+          {
+            num: 3,
+            type: "mcq",
+            text: `القيمة الصغرى للدالة ${m(`y = ${frac(1,3)}(3 - x)<sup>2</sup> - 2`)} هي عند النقطة:`,
+            options: [
+              m("(3, -2)"),
+              m("(-3, 2)"),
+              m("(-3, -2)"),
+              m("(3, 2)")
+            ],
+            correct: 0,
+            explanation: `رأس القطع المكافئ هو ${m("(3, -2)")}.`
+          },
+          {
+            num: 4,
+            type: "mcq",
+            text: `إذا كان ${m(`φ = ${frac(`1 + ${sqrt("5")}`, 2)}`)} فإن:`,
+            options: [
+              m(`φ<sup>2</sup> + φ = 1`),
+              m(`φ<sup>2</sup> + 1 = φ`),
+              m(`φ + φ<sup>2</sup> + 1 = 0`),
+              m(`φ<sup>2</sup> = φ + 1`)
+            ],
+            correct: 3,
+            explanation: `بتربيع الطرفين: ${m(`φ<sup>2</sup> = ${frac(`6 + 2${sqrt("5")}`, 4)} = ${frac(`3 + ${sqrt("5")}`, 2)} = 1 + ${frac(`1 + ${sqrt("5")}`, 2)} = φ + 1`)}.`
+          },
+          {
+            num: 5,
+            type: "mcq",
+            text: `ليكن بيان ${m("f")} كما في الشكل المرسوم، فإن مجموعة حل المعادلة ${m("f(x) = 0")} هي:`,
+            visual: svgCubicRoots2016,
+            options: [
+              m("{-1, 2, 3}"),
+              m("{1, -2, -3}"),
+              m("{-1, 0, 2, 3}"),
+              m("{0}")
+            ],
+            correct: 0,
+            explanation: `مجموعة حل ${m("f(x) = 0")} هي الإحداثيات السينية لنقاط تقاطع البيان مع محور ${m("x")}، وهي ${m("{-1, 2, 3}")}.`
+          },
+          {
+            num: 6,
+            type: "mcq",
+            text: `حل المعادلة ${m(`ln(4x<sup>2</sup>) = 3`)} هو:`,
+            options: [
+              m(frac(`e<sup>${frac(3,2)}</sup>`, 2)),
+              m(`e<sup>${frac(3,2)}</sup> , -e<sup>${frac(3,2)}</sup>`),
+              m(`-${frac(`e<sup>-${frac(3,2)}</sup>`, 2)}`),
+              m(`${frac(`e<sup>${frac(3,2)}</sup>`, 2)} , -${frac(`e<sup>${frac(3,2)}</sup>`, 2)}`)
+            ],
+            correct: 3,
+            explanation: `${m(`4x<sup>2</sup> = e<sup>3</sup> ⇒ x<sup>2</sup> = ${frac("e<sup>3</sup>", 4)} ⇒ x = ±${frac(`e<sup>${frac(3,2)}</sup>`, 2)}`)}.`
+          },
+          {
+            num: 7,
+            type: "mcq",
+            text: `مجال الدالة ${m(`y = log(x<sup>2</sup> + 1)`)} هو:`,
+            options: [
+              m("ℝ"),
+              m("ℝ - {-1}"),
+              m("ℝ - {1}"),
+              m("ℝ - {1, -1}")
+            ],
+            correct: 0,
+            explanation: `المقدار ${m(`x<sup>2</sup> + 1 > 0`)} دائماً لكل ${m("x ∈ ℝ")}.`
+          },
+          {
+            num: 8,
+            type: "mcq",
+            text: `سلوك نهاية الدالة ${m(`f(x) = -x<sup>6</sup> + 7x`)} هو:`,
+            options: [
+              m("(↘ , ↘)"),
+              m("(↗ , ↗)"),
+              m("(↗ , ↘)"),
+              m("(↘ , ↗)")
+            ],
+            correct: 0,
+            explanation: `الدرجة زوجية (6) والمعامل الرئيسي سالب (-1)، لذا يتجه الطرفان للأسفل ${m("(↘ , ↘)")}.`
+          },
+          {
+            num: 9,
+            type: "mcq",
+            text: `إذا كان ${m(`${vec("u")} = 4${vec("i")} - 2${vec("j")}`)} و ${m(`${vec("v")} = x${vec("i")} - ${vec("j")}`)} متجهين متوازيين فإن قيمة ${m("x")} هي:`,
+            options: [m("-2"), m("2"), m("-8"), m("8")],
+            correct: 1,
+            explanation: `شرط التوازي: ${m(`${frac(4, "x")} = ${frac(-2, -1)} ⇒ ${frac(4, "x")} = 2 ⇒ x = 2`)}.`
+          },
+          {
+            num: 10,
+            type: "mcq",
+            text: "القيمة المعيارية للمفردة 14 من بيانات هي 0.6 والمتوسط الحسابي 11 فإن الانحراف المعياري لقيم هذه البيانات هو:",
+            options: [m("0.2"), m("-0.2"), m("5"), m("-5")],
+            correct: 2,
+            explanation: `${m(`0.6 = ${frac("14 - 11", "σ")} ⇒ σ = ${frac(3, 0.6)} = 5`)}.`
+          }
+        ]
+      },
+      {
+        id: "2015-2016",
+        shortTitle: "٢٠١٥ / ٢٠١٦ م",
+        title: "امتحان نهاية الفترة الدراسية — العام الدراسي ٢٠١٥ / ٢٠١٦ م",
+        subtitle: "البنود الموضوعية (١ إلى ٣ صح/خطأ ، ٤ إلى ١٠ اختيار من متعدد)",
+        questions: [
+          {
+            num: 1,
+            type: "tf",
+            text: "إذا مر بيان دالة بنقطة الأصل فإن بيان معكوسها يمر أيضاً بنقطة الأصل.",
+            options: ["صح ( a )", "خطأ ( b )"],
+            correct: 0,
+            explanation: "عبارة صحيحة كما سبق توضيحه."
+          },
+          {
+            num: 2,
+            type: "tf",
+            text: `إذا كانت الدالة الحدودية من الدرجة ${m("n")} فإن لها ${m("n")} حداً.`,
+            options: ["صح ( a )", "خطأ ( b )"],
+            correct: 1,
+            explanation: `الحدودية من الدرجة ${m("n")} يكون عدد حدودها على الأكثر ${m("n + 1")} حداً (فمثلاً ${m("f(x) = x<sup>2</sup>")} من الدرجة الثانية ولها حد واحد فقط).`
+          },
+          {
+            num: 3,
+            type: "tf",
+            text: `${m(`log<sub>4</sub>(ln e<sup>4</sup>) = 1`)}`,
+            options: ["صح ( a )", "خطأ ( b )"],
+            correct: 0,
+            explanation: `بما أن ${m(`ln e<sup>4</sup> = 4`)} فإن ${m(`log<sub>4</sub>(4) = 1`)}.`
+          },
+          {
+            num: 4,
+            type: "mcq",
+            text: `مجموعة حل المعادلة ${m(`(${sqrt("x<sup>20</sup>")})<sup>${frac(1,5)}</sup> - x<sup>2</sup> = 0`)} هي:`,
+            options: [
+              m("ℝ<sup>-</sup>"),
+              m("ℝ<sup>+</sup>"),
+              m("{0}"),
+              m("ℝ")
+            ],
+            correct: 3,
+            explanation: `${m(`(|x|<sup>10</sup>)<sup>${frac(1,5)}</sup> - x<sup>2</sup> = |x|<sup>2</sup> - x<sup>2</sup> = x<sup>2</sup> - x<sup>2</sup> = 0`)}، وهي متطابقة محققة لجميع قيم ${m("x ∈ ℝ")}.`
+          },
+          {
+            num: 5,
+            type: "mcq",
+            text: `سلوك نهاية الدالة ${m(`f(x) = x<sup>4</sup> - 2x<sup>5</sup>`)} هو:`,
+            options: [
+              m("(↗ , ↘)"),
+              m("(↘ , ↘)"),
+              m("(↗ , ↗)"),
+              m("(↘ , ↗)")
+            ],
+            correct: 0,
+            explanation: `الحد الرئيسي ${m("-2x<sup>5</sup>")} درجته فردية ومعامله سالب، فالسلوك هو ${m("(↗ , ↘)")}.`
+          },
+          {
+            num: 6,
+            type: "mcq",
+            text: `إذا كان باقي قسمة ${m(`f(x) = x<sup>4</sup> - kx<sup>2</sup> + x - k`)} على ${m("(x - 1)")} هو ${m("3")} فإن ${m("k")} تساوي:`,
+            options: [m("3"), m(frac(1, 2)), m(frac(5, 2)), m(`-${frac(1,2)}`)],
+            correct: 3,
+            explanation: `${m(`f(1) = 3 ⇒ 1 - k + 1 - k = 3 ⇒ 2 - 2k = 3 ⇒ -2k = 1 ⇒ k = -${frac(1,2)}`)}.`
+          },
+          {
+            num: 7,
+            type: "mcq",
+            text: `مجموعة حل المتباينة ${m(`${frac("(x<sup>2</sup> + 4)(x - 2)", "x - 2")} > 0`)} هي:`,
+            options: [
+              m("ℝ \\ {0, 2}"),
+              m("ℝ \\ {2}"),
+              m("ℝ \\ {0}"),
+              m("ℝ")
+            ],
+            correct: 1,
+            explanation: `بعد استثناء صفر المقام ${m("x = 2")} واختصار العامل المشترك يتبقى ${m(`x<sup>2</sup> + 4 > 0`)} وهي صحيحة دائماً، فالحل ${m("ℝ \\ {2}")}.`
+          },
+          {
+            num: 8,
+            type: "mcq",
+            text: `إذا كان ${m("log 2 = m")} ، ${m("log 3 = n")} فإن المقدار ${m("m + n - 1")} يساوي:`,
+            options: [
+              m("log 60"),
+              m("log 6"),
+              m("log 0.6"),
+              m("log 0.06")
+            ],
+            correct: 2,
+            explanation: `${m("log 2 + log 3 - log 10 = log 0.6")}.`
+          },
+          {
+            num: 9,
+            type: "mcq",
+            text: `إذا كان ${m("ABCD")} متوازي أضلاع حيث ${m("A(-2, 1), B(0, -2), C(3, -1)")} فإن إحداثيات ${m("D")} هي:`,
+            options: [
+              m("(1, -2)"),
+              m("(1, 2)"),
+              m("(-1, 2)"),
+              m("(2, 2)")
+            ],
+            correct: 1,
+            explanation: `في متوازي الأضلاع ${m(`${vec("AD")} = ${vec("BC")}`)} أي ${m("D = A + C - B = (-2 + 3 - 0 , 1 + (-1) - (-2)) = (1, 2)")}.`
+          },
+          {
+            num: 10,
+            type: "mcq",
+            text: `في التوزيع الطبيعي، الفترة ${m("[x̄ - σ , x̄ + σ]")} تحتوي على:`,
+            options: [
+              "99.7% من البيانات",
+              "68% من البيانات",
+              "90% من البيانات",
+              "95% من البيانات"
+            ],
+            correct: 1,
+            explanation: "تقع 68% من البيانات ضمن انحراف معياري واحد من المتوسط الحسابي."
+          }
+        ]
+      },
+      {
+        id: "2014-2015",
+        shortTitle: "٢٠١٤ / ٢٠١٥ م",
+        title: "امتحان نهاية الفترة الدراسية — العام الدراسي ٢٠١٤ / ٢٠١٥ م",
+        subtitle: "البنود الموضوعية (١ إلى ٣ صح/خطأ ، ٤ إلى ١٠ اختيار من متعدد)",
+        questions: [
+          {
+            num: 1,
+            type: "tf",
+            text: `إذا كانت ${m("f(x) = x + 1")} ، ${m("g(x) = x - 1")} فإن الدالتين كل منهما معكوس للأخرى.`,
+            options: ["صح ( a )", "خطأ ( b )"],
+            correct: 0,
+            explanation: `لأن ${m("(f ∘ g)(x) = (x - 1) + 1 = x")} وكذلك ${m("(g ∘ f)(x) = (x + 1) - 1 = x")}.`
+          },
+          {
+            num: 2,
+            type: "tf",
+            text: `سلوك نهاية الدالة ${m(`g(x) = -x<sup>3</sup> + 5x`)} هو ${m("(↗ , ↘)")}.`,
+            options: ["صح ( a )", "خطأ ( b )"],
+            correct: 0,
+            explanation: "الدرجة فردية (3) والمعامل الرئيسي سالب (-1)، لذا السلوك صحيح."
+          },
+          {
+            num: 3,
+            type: "tf",
+            text: `الدالة ${m(`y = 3(2)<sup>x</sup>`)} تمثل تضاؤلاً أسياً.`,
+            options: ["صح ( a )", "خطأ ( b )"],
+            correct: 1,
+            explanation: `الأساس ${m("2 > 1")} فهي تمثل نمواً أسياً.`
+          },
+          {
+            num: 4,
+            type: "mcq",
+            text: `إذا كان ${m("x > 0")} فإن التعبير ${m(frac(`(24)<sup>${frac(1,3)}</sup> × x<sup>${frac(8,3)}</sup>`, `(3x<sup>2</sup>)<sup>${frac(1,3)}</sup>`))} يساوي:`,
+            options: [
+              m(`${frac(1,2)}x<sup>2</sup>`),
+              m(`2x<sup>2</sup>`),
+              m(`${frac(2,3)}x`),
+              m(`${frac(1,3)}x`)
+            ],
+            correct: 1,
+            explanation: `${m(`(${frac(24, 3)})<sup>${frac(1,3)}</sup> × x<sup>${frac(8,3)} - ${frac(2,3)}</sup> = 8<sup>${frac(1,3)}</sup> × x<sup>2</sup> = 2x<sup>2</sup>`)}.`
+          },
+          {
+            num: 5,
+            type: "mcq",
+            text: `الدالة ${m(`y = 4x<sup>2</sup>`)} دالة زوجية إذا كان مجالها:`,
+            options: [
+              m("[-4, 4)"),
+              m("[-4, 2)"),
+              m("[-2, 2]"),
+              m("[0, ∞)")
+            ],
+            correct: 2,
+            explanation: `لكي تكون الدالة زوجية يجب أن يكون مجالها متماثلاً حول الصفر، والفترة المغلقة ${m("[-2, 2]")} هي الوحيدة المتماثلة.`
+          },
+          {
+            num: 6,
+            type: "mcq",
+            text: `كثيرة الحدود ${m(`y = (1 - x<sup>2</sup>)<sup>2</sup>(x + 1)`)} هي من الدرجة:`,
+            options: [
+              "السادسة",
+              "الخامسة",
+              "الرابعة",
+              "الثالثة"
+            ],
+            correct: 1,
+            explanation: `أكبر أس من القوس الأول هو ${m(`(x<sup>2</sup>)<sup>2</sup> = x<sup>4</sup>`)} وبالضرب في ${m("x")} من القوس الثاني نحصل على ${m("x<sup>5</sup>")}، فهي من الدرجة الخامسة.`
+          },
+          {
+            num: 7,
+            type: "mcq",
+            text: `حل المعادلة ${m(`e<sup>x - 1</sup> = 5`)} هو:`,
+            options: [
+              m("x = ln 6"),
+              m("x = ln 5"),
+              m("x = ln 5 - 1"),
+              m("x = ln 5 + 1")
+            ],
+            correct: 3,
+            explanation: `بأخذ اللوغاريتم الطبيعي للطرفين: ${m("x - 1 = ln 5 ⇒ x = ln 5 + 1")}.`
+          },
+          {
+            num: 8,
+            type: "mcq",
+            text: `إذا كان ${m(`${vec("L")} = ${vec("AC")} + 2${vec("AB")} - ${vec("BC")}`)} فإن:`,
+            options: [
+              m(`${vec("L")} = ${frac(1,2)}${vec("AB")}`),
+              m(`${vec("L")} = 3${vec("AB")}`),
+              m(`${vec("L")} = -${frac(1,2)}${vec("AB")}`),
+              m(`${vec("L")} = -3${vec("AB")}`)
+            ],
+            correct: 1,
+            explanation: `${m(`${vec("AC")} + ${vec("CB")} + 2${vec("AB")} = 3${vec("AB")}`)}.`
+          },
+          {
+            num: 9,
+            type: "mcq",
+            text: `لتكن النقاط ${m("E(2, 4), F(-1, -5), G(x, y)")} في المستوى الإحداثي، إذا كان ${m(`${vec("EF")} = ${vec("EG")}`)} فإن ${m("(x, y)")} يساوي:`,
+            options: [
+              m("(-1, -5)"),
+              m("(-5, -13)"),
+              m("(5, 13)"),
+              m("(1, 5)")
+            ],
+            correct: 0,
+            explanation: `تساوي المتجهين من نفس نقطة البداية ${m("E")} يعني انطباق نقطة النهاية ${m("G")} على ${m("F(-1, -5)")}.`
+          },
+          {
+            num: 10,
+            type: "mcq",
+            text: "إذا كان حجم العينة يساوي 100 وحجم المجتمع الإحصائي يساوي 2000 فإن كسر المعاينة يساوي:",
+            options: [m("0.3"), m("0.5"), m("0.05"), m("0.02")],
+            correct: 2,
+            explanation: `كسر المعاينة = ${m("100 ÷ 2000 = 0.05")}.`
+          }
+        ]
+      },
+      {
+        id: "2013-2014",
+        shortTitle: "٢٠١٣ / ٢٠١٤ م",
+        title: "امتحان الفترة الدراسية الثانية — العام الدراسي ٢٠١٣ / ٢٠١٤ م",
+        subtitle: "البنود الموضوعية (١ إلى ٣ صح/خطأ ، ٤ إلى ١٠ اختيار من متعدد)",
+        questions: [
+          {
+            num: 1,
+            type: "tf",
+            text: `لكل عدد حقيقي ${m("m")}، ${m(`|m| × ${sqrt("m<sup>2</sup>")} = m<sup>2</sup>`)}.`,
+            options: ["صح ( a )", "خطأ ( b )"],
+            correct: 0,
+            explanation: `بما أن ${m(`${sqrt("m<sup>2</sup>")} = |m|`)} فإن ${m(`|m| × |m| = |m|<sup>2</sup> = m<sup>2</sup>`)}.`
+          },
+          {
+            num: 2,
+            type: "tf",
+            text: `معكوس الدالة ${m(`y = x<sup>2</sup> + 2`)} هو ${m(`y = ${sqrt("x - 2")}`)}.`,
+            options: ["صح ( a )", "خطأ ( b )"],
+            correct: 1,
+            explanation: `بتبديل المتغيرين: ${m(`x = y<sup>2</sup> + 2 ⇒ y = ±${sqrt("x - 2")}`)}، فالمعكوس علاقة وليست دالة لعدم وجود إشارة ${m("±")}.`
+          },
+          {
+            num: 3,
+            type: "tf",
+            text: `يمكن أن يكون ${m(frac(2,3))} صفراً للحدودية ${m(`f(x) = 2x<sup>3</sup> - bx<sup>2</sup> + cx - 3`)} حيث ${m("b, c ∈ ℝ")}.`,
+            options: ["صح ( a )", "خطأ ( b )"],
+            correct: 1,
+            explanation: `حسب نظرية الأصفار النسبية، البسط يجب أن يقسم الحد الثابت (-3) والعدد 2 لا يقسم -3، لذا لا يمكن أن يكون ${m(frac(2,3))} صفراً نسبياً.`
+          },
+          {
+            num: 4,
+            type: "mcq",
+            text: `إذا كان ${m(`${vec("u")} = 4${vec("i")} - 2${vec("j")}`)} و ${m(`${vec("v")} = x${vec("i")} - ${vec("j")}`)} متجهين متوازيين فإن قيمة ${m("x")} هي:`,
+            options: [m("8"), m("-2"), m("2"), m("-8")],
+            correct: 2,
+            explanation: `من شرط التوازي: ${m(`${frac(4, "x")} = ${frac(-2, -1)} ⇒ x = 2`)}.`
+          },
+          {
+            num: 5,
+            type: "mcq",
+            text: `مجموعة حل المتباينة ${m("(1 - 2x)(4 + 5x) < 0")} هي:`,
+            options: [
+              m(`(-${frac(4,5)}, ${frac(1,2)})`),
+              m(`(-∞, -${frac(1,2)}) ∪ (${frac(4,5)}, ∞)`),
+              m(`(-∞, -${frac(4,5)}) ∪ (${frac(1,2)}, ∞)`),
+              m(`(-∞, -${frac(4,5)}) ∪ (-${frac(1,2)}, ∞)`)
+            ],
+            correct: 2,
+            explanation: `أصفار المتباينة هما ${m(`-${frac(4,5)}`)} و ${m(frac(1,2))}، وبما أن معامل ${m("x<sup>2</sup>")} سالب (-10) تكون الإشارة سالبة خارج الجذرين: ${m(`(-∞, -${frac(4,5)}) ∪ (${frac(1,2)}, ∞)`)}.`
+          },
+          {
+            num: 6,
+            type: "mcq",
+            text: `الدالة الأسية ${m(`y = ab<sup>x</sup>`)} تنمذج التزايد السكاني، إذا كان معدل التزايد السكاني في مدينة ما هو ${m("2.5%")} فإن عامل النمو يساوي:`,
+            options: [
+              m("0.025"),
+              m("1.25"),
+              m("1.025"),
+              m("3.5")
+            ],
+            correct: 2,
+            explanation: `عامل النمو ${m("b = 1 + r = 1 + 0.025 = 1.025")}.`
+          },
+          {
+            num: 7,
+            type: "mcq",
+            text: "الشكل أدناه يمثل منحنى قطع مكافئ معادلته هي:",
+            visual: svgParabola2013,
+            options: [
+              m(`y = (x - 2)<sup>2</sup> + 2`),
+              m(`y = -${frac(1,2)}(x - 2)<sup>2</sup> - 2`),
+              m(`y = ${frac(1,2)}(x - 2)<sup>2</sup> + 2`),
+              m(`y = -${frac(1,2)}(x - 2)<sup>2</sup> + 2`)
+            ],
+            correct: 3,
+            explanation: `رأس القطع هو ${m("(2, 2)")} والمنحنى مفتوح لأسفل (${m("a < 0")}) ويمر بالنقطة ${m("(0, 0)")}؛ بالتعويض نجد ${m(`0 = a(0 - 2)<sup>2</sup> + 2 ⇒ 4a = -2 ⇒ a = -${frac(1,2)}`)}.`
+          },
+          {
+            num: 8,
+            type: "mcq",
+            text: `سلوك نهاية الدالة ${m(`f(x) = x<sup>4</sup> - 2x<sup>5</sup>`)} هو:`,
+            options: [
+              m("(↗ , ↘)"),
+              m("(↘ , ↘)"),
+              m("(↗ , ↗)"),
+              m("(↘ , ↗)")
+            ],
+            correct: 0,
+            explanation: `الحد الرئيسي ${m("-2x<sup>5</sup>")} درجته فردية ومعامله سالب.`
+          },
+          {
+            num: 9,
+            type: "mcq",
+            text: `حل المعادلة ${m(`e<sup>x + 1</sup> = 13`)} هو:`,
+            options: [
+              m("x = ln(13) - 1"),
+              m("x = ln(13) + 1"),
+              m("x = ln(13)"),
+              m("x = ln(12)")
+            ],
+            correct: 0,
+            explanation: `بأخذ اللوغاريتم الطبيعي: ${m("x + 1 = ln(13) ⇒ x = ln(13) - 1")}.`
+          },
+          {
+            num: 10,
+            type: "mcq",
+            text: "إذا كان لدينا مجتمع ما مكون من 800 موظف منهم 200 مهندس مرقمين من (601) إلى (800) فإذا كان حجم عينة طبقة المهندسين يساوي 2 فإن العينة العشوائية البسيطة للمهندسين المرقمين على الترتيب حسب ظهورهم في جدول الأعداد العشوائية ابتداء من الصف الرابع والعمود السادس هي:",
+            options: [
+              m("617 , 770"),
+              m("662 , 683"),
+              m("792 , 672"),
+              m("970 , 662")
+            ],
+            correct: 1,
+            explanation: `من جدول الأعداد العشوائية (الصف 4، العمود 6) أول عددين ثلاثيين يقعان ضمن النطاق [601, 800] هما ${m("662 , 683")}.`
+          }
+        ]
+      }
+    ];
+
+    // تجميع كافة الأسئلة في تبويب شامل (128 بنداً)
+    const allQuestionsCombined = [];
+    examsData.forEach((exam) => {
+      exam.questions.forEach((q) => {
+        allQuestionsCombined.push({
+          ...q,
+          examLabel: exam.shortTitle,
+          uniqueKey: `${exam.id}-q${q.num}`
+        });
+      });
+    });
+
+    const fullExamCollection = [
+      ...examsData.map((exam) => ({
+        ...exam,
+        questions: exam.questions.map((q) => ({
+          ...q,
+          uniqueKey: `${exam.id}-q${q.num}`
+        }))
+      })),
+      {
+        id: "all",
+        shortTitle: `جميع الأسئلة (${allQuestionsCombined.length} بند)`,
+        title: `الاختبار الشامل لجميع البنود الموضوعية (٢٠١٣ — ٢٠٢٦ م)`,
+        subtitle: "تجميع كامل لكافة بنود الاختبارات السابقة للصف الحادي عشر العلمي",
+        questions: allQuestionsCombined
+      }
+    ];
+
+    // حالة التطبيق
+    let currentExamIndex = 0;
+    let userAnswers = {};
+
+    const optionLetters = ["a", "b", "c", "d"];
+
+    function initApp() {
+      renderTabs();
+      renderExam(currentExamIndex);
+    }
+
+    function renderTabs() {
+      const tabsContainer = document.getElementById("exam-tabs");
+      tabsContainer.innerHTML = "";
+
+      fullExamCollection.forEach((exam, idx) => {
+        const isActive = idx === currentExamIndex;
+        const solvedCount = exam.questions.filter(q => userAnswers[q.uniqueKey] !== undefined).length;
+        const totalCount = exam.questions.length;
+        const isCompleted = solvedCount === totalCount && totalCount > 0;
+
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.onclick = () => {
+          currentExamIndex = idx;
+          renderTabs();
+          renderExam(idx);
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        };
+
+        let cls = "tab-btn";
+        if (isActive) cls += " active";
+        else if (isCompleted) cls += " completed";
+        btn.className = cls;
+
+        btn.innerHTML = `
+          <span>${exam.shortTitle}</span>
+          ${
+            isCompleted
+              ? `<span class="tab-check">✓</span>`
+              : solvedCount > 0
+              ? `<span style="font-size: 0.72rem; opacity: 0.85;">(${solvedCount}/${totalCount})</span>`
+              : ""
+          }
+        `;
+        tabsContainer.appendChild(btn);
+      });
+    }
+
+    function renderExam(index) {
+      const exam = fullExamCollection[index];
+      document.getElementById("current-exam-title").textContent = exam.title;
+      document.getElementById("current-exam-subtitle").textContent = exam.subtitle;
+      document.getElementById("exam-badge").textContent = `${exam.questions.length} بنود`;
+
+      const container = document.getElementById("questions-container");
+      container.innerHTML = "";
+
+      exam.questions.forEach((q) => {
+        const answeredIdx = userAnswers[q.uniqueKey];
+        const isAnswered = answeredIdx !== undefined;
+        const isCorrectAnswer = isAnswered && answeredIdx === q.correct;
+
+        const card = document.createElement("div");
+        card.id = `card-${q.uniqueKey}`;
+        let cardClass = "question-card";
+        if (isAnswered) {
+          cardClass += isCorrectAnswer ? " card-correct" : " card-wrong";
+        }
+        card.className = cardClass;
+
+        const typeBadge =
+          q.type === "tf"
+            ? `<span class="badge-tf">صح / خطأ</span>`
+            : `<span class="badge-mcq">اختيار من متعدد</span>`;
+
+        const yearBadge = q.examLabel
+          ? `<span class="badge-year">امتحان ${q.examLabel}</span>`
+          : "";
+
+        let statusBadge = "";
+        if (isAnswered) {
+          statusBadge = isCorrectAnswer
+            ? `<span class="status-correct animate-reveal">
+                 <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"></path></svg>
+                 إجابة صحيحة
+               </span>`
+            : `<span class="status-wrong animate-reveal">
+                 <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"></path></svg>
+                 إجابة خاطئة — الصحيح بالأخضر
+               </span>`;
+        }
+
+        const optionsHtml = q.options
+          .map((optText, optIdx) => {
+            let btnClasses = "option-btn";
+            let iconHtml = "";
+
+            if (isAnswered) {
+              if (optIdx === q.correct) {
+                btnClasses += " opt-correct";
+                iconHtml = `
+                  <span class="opt-tag-correct">
+                    <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"></path>
+                    </svg>
+                    الصحيح
+                  </span>`;
+              } else if (optIdx === answeredIdx && optIdx !== q.correct) {
+                btnClasses += " opt-wrong";
+                iconHtml = `
+                  <span class="opt-tag-wrong">
+                    <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"></path>
+                    </svg>
+                    اختيارك
+                  </span>`;
+              } else {
+                btnClasses += " opt-dimmed";
+              }
+            }
+
+            const letterLabel = q.type === "tf" ? (optIdx === 0 ? "✓" : "✕") : optionLetters[optIdx];
+
+            return `
+              <button
+                type="button"
+                ${isAnswered ? "disabled" : ""}
+                onclick="handleSelectOption('${q.uniqueKey}', ${optIdx})"
+                class="${btnClasses}"
+              >
+                <div class="opt-content">
+                  <span class="opt-letter">${letterLabel}</span>
+                  <span>${optText}</span>
+                </div>
+                ${iconHtml}
+              </button>
+            `;
+          })
+          .join("");
+
+        const explanationHtml = isAnswered
+          ? `
+            <div class="explanation-wrap animate-reveal">
+              <div class="explanation-box">
+                <span class="explanation-qmark">؟</span>
+                <div>
+                  <span class="explanation-title">التوضيح وطريقة الحل:</span>
+                  <span>${q.explanation}</span>
+                </div>
+              </div>
+            </div>
+          `
+          : "";
+
+        card.innerHTML = `
+          <div class="q-top-bar">
+            <div class="q-badges">
+              <span class="q-number">${q.num}</span>
+              ${typeBadge}
+              ${yearBadge}
+            </div>
+            ${statusBadge}
+          </div>
+
+          <div class="q-body-text">
+            ${q.text}
+          </div>
+
+          ${q.visual ? q.visual : ""}
+
+          <div class="options-grid">
+            ${optionsHtml}
+          </div>
+
+          ${explanationHtml}
+        `;
+
+        container.appendChild(card);
+      });
+
+      updateStats();
+    }
+
+    function handleSelectOption(uniqueKey, optionIndex) {
+      if (userAnswers[uniqueKey] !== undefined) return;
+      userAnswers[uniqueKey] = optionIndex;
+      renderExam(currentExamIndex);
+      renderTabs();
+    }
+
+    function updateStats() {
+      const exam = fullExamCollection[currentExamIndex];
+      const total = exam.questions.length;
+      let answered = 0;
+      let correct = 0;
+      let wrong = 0;
+
+      exam.questions.forEach((q) => {
+        const ans = userAnswers[q.uniqueKey];
+        if (ans !== undefined) {
+          answered++;
+          if (ans === q.correct) {
+            correct++;
+          } else {
+            wrong++;
+          }
+        }
+      });
+
+      const percent = total > 0 ? Math.round((correct / total) * 100) : 0;
+      const progressWidth = total > 0 ? Math.round((answered / total) * 100) : 0;
+
+      document.getElementById("stat-answered").textContent = `${answered} / ${total}`;
+      document.getElementById("stat-correct").textContent = `${correct}`;
+      document.getElementById("stat-wrong").textContent = `${wrong}`;
+      document.getElementById("stat-percent").textContent = `${percent}%`;
+      document.getElementById("progress-bar").style.width = `${progressWidth}%`;
+
+      const banner = document.getElementById("completion-banner");
+      const nextBtn = document.getElementById("next-exam-btn");
+      if (answered === total && total > 0) {
+        banner.classList.remove("hidden");
+        document.getElementById("completion-summary").textContent =
+          `حصلت على ${correct} من ${total} إجابات صحيحة بنسبة ${percent}٪ في ${exam.shortTitle}.`;
+        if (currentExamIndex >= fullExamCollection.length - 1) {
+          nextBtn.style.display = "none";
+        } else {
+          nextBtn.style.display = "inline-block";
+        }
+      } else {
+        banner.classList.add("hidden");
+      }
+    }
+
+    function resetCurrentExam() {
+      const exam = fullExamCollection[currentExamIndex];
+      exam.questions.forEach((q) => {
+        delete userAnswers[q.uniqueKey];
+      });
+      renderTabs();
+      renderExam(currentExamIndex);
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function goToNextExam() {
+      if (currentExamIndex < fullExamCollection.length - 1) {
+        currentExamIndex++;
+        renderTabs();
+        renderExam(currentExamIndex);
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+    }
+
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", initApp);
+    } else {
+      initApp();
+    }
+  </script>
+</body>
+</html>
